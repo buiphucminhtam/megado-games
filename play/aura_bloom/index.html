@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play Aura Bloom: Flood It Free — Smart Download | Megado Studio</title>
+  <meta name="description" content="Clean, minimalist offline color-flood puzzle — harmonize every tile in minimal moves to train pattern vision without distractions.">
+  <link rel="canonical" href="https://buiphucminhtam.github.io/megado-games/play/aura_bloom/">
+  <meta property="og:site_name" content="Megado Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Play Aura Bloom: Flood It Free — Smart Download | Megado Studio">
+  <meta property="og:description" content="Clean, minimalist offline color-flood puzzle — harmonize every tile in minimal moves to train pattern vision without distractions.">
+  <meta property="og:url" content="https://buiphucminhtam.github.io/megado-games/play/aura_bloom/">
+  <meta property="og:image" content="https://buiphucminhtam.github.io/megado-games/assets/aura_bloom/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Play Aura Bloom: Flood It Free — Smart Download | Megado Studio">
+  <meta name="twitter:description" content="Clean, minimalist offline color-flood puzzle — harmonize every tile in minimal moves to train pattern vision without distractions.">
+  <meta name="twitter:image" content="https://buiphucminhtam.github.io/megado-games/assets/aura_bloom/icon.png">
+  <link rel="stylesheet" href="../../assets/hub.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Megado Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="nav-link" href="../../play/q-blocks/">Play Q Blocks</a>
+      <a class="nav-link" href="../../play/prism-exit/">Play Prism Exit</a>
+      <a class="nav-link" href="../../index.html#catalog">All 14 Games</a>
+      <a class="nav-link" href="../../press-kit/">Press Kit</a>
+      <a class="nav-link" href="https://www.facebook.com/profile.php?id=61596799181602" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="padding:36px 20px;">
+  <section class="hero-card" style="max-width:680px;margin:0 auto;text-align:center;">
+    <img src="../../assets/aura_bloom/icon.png" alt="Aura Bloom: Flood It icon" width="96" height="96"
+         style="margin:0 auto 14px;border-radius:22px;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+    <h1 style="margin:0 auto 10px;font-size:clamp(1.5rem,3.4vw,2rem);">Aura Bloom: Flood It</h1>
+    <p style="color:var(--ink-muted);margin:0 auto 16px;max-width:52ch;">Clean, minimalist offline color-flood puzzle — harmonize every tile in minimal moves to train pattern vision without distractions.</p>
+    <p id="handoff-status" class="os-pill" style="margin:0 auto 18px;">Detecting your device for the fastest store link...</p>
+
+    <div class="hero-actions" style="justify-content:center;margin-bottom:20px;">
+      <a id="btn-android" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.megado.aurabloom&amp;referrer=utm_source%3Dweb_smart_link%26utm_medium%3Dweb%26utm_campaign%3Daura_bloom_play">Get It on Google Play</a>
+      <a class="btn btn-secondary" href="../../games/aura_bloom/">Game Page</a>
+    </div>
+
+    <div id="ios-only-note" hidden style="background:var(--prism-soft);border:1px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:18px;text-align:left;">
+      <strong>Heads up, iPhone / iPad player!</strong>
+      <p style="margin:6px 0 10px;font-size:0.9rem;color:var(--ink-muted);">
+        Aura Bloom: Flood It is currently Android-only — try our instant browser demos or top iOS hits right now:
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-wood btn-sm" href="../q-blocks/">Play Q Blocks (iOS + Web)</a>
+        <a class="btn btn-prism btn-sm" href="../prism-exit/">Play Prism Exit (iOS + Web)</a>
+        <a class="btn btn-secondary btn-sm" href="../../index.html#catalog">See All 6 iOS Games</a>
+      </div>
+    </div>
+
+    <div id="desktop-qr-panel" class="detail-qr-box" style="margin:0 auto;max-width:240px;">
+      <div id="handoff-qr"></div>
+      <p>Scan on your phone to install <strong>Aura Bloom: Flood It</strong> directly.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Megado Studio Pure-JS ISO/IEC 18004 Inline SVG QR Generator ($0, zero CDN) */
+window.MegadoQR = (function () {
+  "use strict";
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) {
+    EXP[i] = x;
+    LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+  function rsGenPoly(ecLen) {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsRemainder(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const rem = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      rem.copyWithin(0, 1);
+      rem[ecLen - 1] = 0;
+      if (factor) {
+        for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  const VERSIONS = [
+    null,
+    [1, 19, 7, 1, 19, 0, 0, []],
+    [2, 34, 10, 1, 34, 0, 0, [6, 18]],
+    [3, 55, 15, 1, 55, 0, 0, [6, 22]],
+    [4, 80, 20, 1, 80, 0, 0, [6, 26]],
+    [5, 108, 26, 1, 108, 0, 0, [6, 30]],
+    [6, 136, 18, 2, 68, 0, 0, [6, 34]],
+    [7, 156, 20, 2, 78, 0, 0, [6, 22, 38]],
+    [8, 194, 24, 2, 97, 0, 0, [6, 24, 42]],
+    [9, 232, 30, 2, 116, 0, 0, [6, 26, 46]],
+    [10, 274, 18, 2, 68, 2, 69, [6, 28, 50]],
+  ];
+
+  const FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+  const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+
+  function encode(rawText) {
+    let text = String(rawText || "");
+    let bytes = Array.from(new TextEncoder().encode(text));
+    if (bytes.length > 270) {
+      text = text.split("?")[0];
+      bytes = Array.from(new TextEncoder().encode(text)).slice(0, 270);
+    }
+    let spec = null;
+    for (let v = 1; v < VERSIONS.length; v++) {
+      const ccBits = v <= 9 ? 8 : 16;
+      const cap = VERSIONS[v][1] - Math.ceil((4 + ccBits) / 8);
+      if (bytes.length <= cap) {
+        spec = VERSIONS[v];
+        break;
+      }
+    }
+    if (!spec) spec = VERSIONS[10];
+    const [ver, totalData, ecPerBlock, g1Count, g1Data, g2Count, g2Data, align] = spec;
+    const size = 17 + ver * 4;
+
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const totalBits = totalData * 8;
+    for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    for (let i = 0; bits.length < totalBits; i++) pushBits(padBytes[i & 1], 8);
+
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      codewords.push(b);
+    }
+
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < g1Count; i++) {
+      const blk = codewords.slice(offset, offset + g1Data);
+      offset += g1Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlock)));
+    }
+    for (let i = 0; i < g2Count; i++) {
+      const blk = codewords.slice(offset, offset + g2Data);
+      offset += g2Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlock)));
+    }
+
+    const finalBytes = [];
+    const maxDataLen = Math.max(g1Data, g2Data);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let k = 0; k < dataBlocks.length; k++) {
+        if (i < dataBlocks[k].length) finalBytes.push(dataBlocks[k][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlock; i++) {
+      for (let k = 0; k < ecBlocks.length; k++) finalBytes.push(ecBlocks[k][i]);
+    }
+    const finalBits = [];
+    for (let i = 0; i < finalBytes.length; i++) {
+      for (let j = 7; j >= 0; j--) finalBits.push((finalBytes[i] >> j) & 1);
+    }
+
+    const mod = Array.from({ length: size }, () => new Int8Array(size));
+    const isFn = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFn = (r, c, dark) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mod[r][c] = dark ? 1 : 0;
+        isFn[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const on =
+            dr >= 0 &&
+            dr <= 6 &&
+            dc >= 0 &&
+            dc <= 6 &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFn(r, c, on);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setFn(6, i, (i & 1) === 0);
+      setFn(i, 6, (i & 1) === 0);
+    }
+
+    for (let a = 0; a < align.length; a++) {
+      for (let b = 0; b < align.length; b++) {
+        const r0 = align[a];
+        const c0 = align[b];
+        if (isFn[r0][c0]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFn(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < 9; i++) {
+      if (!isFn[8][i]) isFn[8][i] = 1;
+      if (!isFn[i][8]) isFn[i][8] = 1;
+    }
+    for (let i = size - 8; i < size; i++) {
+      isFn[8][i] = 1;
+      isFn[i][8] = 1;
+    }
+    setFn(size - 8, 8, true);
+
+    if (ver >= 7) {
+      const vi = VER_INFO[ver];
+      for (let i = 0; i < 18; i++) {
+        const bit = (vi >> i) & 1;
+        const r = Math.floor(i / 3);
+        const c = size - 11 + (i % 3);
+        setFn(r, c, bit);
+        setFn(c, r, bit);
+      }
+    }
+
+    let bitIdx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      const upward = (((size - 1 - right) >> 1) & 1) === 0;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (!isFn[r][c]) {
+            mod[r][c] = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+          }
+        }
+      }
+    }
+
+    const masks = [
+      (r, c) => (r + c) % 2 === 0,
+      (r, c) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+    ];
+
+    const applyMask = (mIdx) => {
+      const grid = mod.map((row, r) =>
+        row.map((v, c) => (!isFn[r][c] && masks[mIdx](r, c) ? v ^ 1 : v))
+      );
+      const fmt = FORMAT_L[mIdx];
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i <= 14; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      return grid;
+    };
+
+    const penalty = (g) => {
+      let score = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (g[r][c] === g[r][c - 1]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (g[r][c] === g[r - 1][c]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          if (g[r][c] === g[r][c + 1] && g[r][c] === g[r + 1][c] && g[r][c] === g[r + 1][c + 1]) {
+            score += 3;
+          }
+        }
+      }
+      return score;
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const g = applyMask(m);
+      const s = penalty(g);
+      if (s < bestScore) {
+        bestScore = s;
+        bestGrid = g;
+      }
+    }
+    return { size, grid: bestGrid, version: ver };
+  }
+
+  function toSVG(text, px) {
+    const sizePx = px || 168;
+    const res = encode(text);
+    const q = 4;
+    const dim = res.size + q * 2;
+    let d = "";
+    for (let r = 0; r < res.size; r++) {
+      for (let c = 0; c < res.size; c++) {
+        if (res.grid[r][c]) d += "M" + (c + q) + "," + (r + q) + "h1v1h-1z";
+      }
+    }
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
+      dim +
+      " " +
+      dim +
+      '" width="' +
+      sizePx +
+      '" height="' +
+      sizePx +
+      '" role="img" aria-label="Scan QR code on mobile">' +
+      '<rect width="' +
+      dim +
+      '" height="' +
+      dim +
+      '" fill="#ffffff" rx="2"/>' +
+      '<path d="' +
+      d +
+      '" fill="#1f1814"/></svg>'
+    );
+  }
+
+  return { encode: encode, toSVG: toSVG };
+})();
+
+(function () {
+  "use strict";
+  const CFG = {"slug": "aura_bloom", "title": "Aura Bloom: Flood It", "androidBase": "https://play.google.com/store/apps/details?id=com.megado.aurabloom", "iosBase": "", "pt": "", "smartUrl": "https://buiphucminhtam.github.io/megado-games/play/aura_bloom/", "hubUrl": "https://buiphucminhtam.github.io/megado-games/"};
+
+  function detectOS() {
+    const ua = navigator.userAgent || "";
+    const isIPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/i.test(ua) || isIPadOS) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    return "desktop";
+  }
+
+  function cleanTok(v) {
+    return String(v || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/_+/g, "_").replace(/^[_-]+|[_-]+$/g, "");
+  }
+
+  const sp = new URLSearchParams(window.location.search || "");
+  const source = cleanTok(sp.get("utm_source") || sp.get("src") || "") || "web_smart_link";
+  const medium = cleanTok(sp.get("utm_medium") || "") || "social";
+  const campaign = cleanTok(sp.get("utm_campaign") || "") || (CFG.slug + "_play");
+
+  function makeIosUrl() {
+    if (!CFG.iosBase) return "";
+    const u = new URL(CFG.iosBase);
+    u.searchParams.delete("l");
+    if (CFG.pt) u.searchParams.set("pt", CFG.pt);
+    const ctRaw = (source + "_" + CFG.slug).slice(0, 30).replace(/[_-]+$/, "");
+    u.searchParams.set("ct", ctRaw || "megado_web");
+    u.searchParams.set("mt", "8");
+    return u.toString();
+  }
+
+  function makeAndroidUrl() {
+    if (!CFG.androidBase) return "";
+    const u = new URL(CFG.androidBase);
+    u.searchParams.set("referrer", "utm_source=" + source + "&utm_medium=" + medium + "&utm_campaign=" + campaign);
+    return u.toString();
+  }
+
+  const iosUrl = makeIosUrl();
+  const androidUrl = makeAndroidUrl();
+  const btnIos = document.getElementById("btn-ios");
+  const btnAndroid = document.getElementById("btn-android");
+  if (btnIos && iosUrl) btnIos.setAttribute("href", iosUrl);
+  if (btnAndroid && androidUrl) btnAndroid.setAttribute("href", androidUrl);
+
+  const os = detectOS();
+  const statusEl = document.getElementById("handoff-status");
+  const qrBox = document.getElementById("handoff-qr");
+  const qrPanel = document.getElementById("desktop-qr-panel");
+  const iosNote = document.getElementById("ios-only-note");
+
+  if (qrBox && window.MegadoQR) {
+    const qrTarget = new URL(CFG.smartUrl);
+    qrTarget.searchParams.set("utm_source", source);
+    qrTarget.searchParams.set("utm_medium", "qr");
+    qrTarget.searchParams.set("utm_campaign", campaign);
+    qrBox.innerHTML = window.MegadoQR.toSVG(qrTarget.toString(), 184);
+  }
+
+  if (os === "ios") {
+    if (qrPanel) qrPanel.hidden = true;
+    if (iosUrl) {
+      if (statusEl) statusEl.textContent = "Opening Apple App Store...";
+      setTimeout(function () { window.location.href = iosUrl; }, 450);
+    } else {
+      if (statusEl) statusEl.textContent = "Android-only title — iOS favorites listed below";
+      if (iosNote) iosNote.hidden = false;
+    }
+  } else if (os === "android") {
+    if (qrPanel) qrPanel.hidden = true;
+    if (androidUrl) {
+      if (statusEl) statusEl.textContent = "Opening Google Play Store...";
+      setTimeout(function () { window.location.href = androidUrl; }, 450);
+    }
+  } else {
+    if (statusEl) statusEl.textContent = "Desktop detected — scan the QR code or click a store button below";
+  }
+})();
+</script>
+</body>
+</html>

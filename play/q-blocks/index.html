@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play Q Blocks 10x10 Wood Block Puzzle Online Free — Megado Studio</title>
+  <meta name="description" content="Instant HTML5 Canvas playable mini-demo of Q Blocks (4.64★): classic 10x10 wood block puzzle with Rotate, Hold, golden combo clears &amp; tactile wood-clack WebAudio SFX.">
+  <link rel="canonical" href="https://buiphucminhtam.github.io/megado-games/play/q-blocks/">
+  <meta property="og:site_name" content="Megado Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Play Q Blocks 10x10 Wood Block Puzzle Online Free — Megado Studio">
+  <meta property="og:description" content="Instant HTML5 Canvas playable mini-demo of Q Blocks (4.64★): classic 10x10 wood block puzzle with Rotate, Hold, golden combo clears &amp; tactile wood-clack WebAudio SFX.">
+  <meta property="og:url" content="https://buiphucminhtam.github.io/megado-games/play/q-blocks/">
+  <meta property="og:image" content="https://buiphucminhtam.github.io/megado-games/assets/q_blocks/screenshot_01.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Play Q Blocks 10x10 Wood Block Puzzle Online Free — Megado Studio">
+  <meta name="twitter:description" content="Instant HTML5 Canvas playable mini-demo of Q Blocks (4.64★): classic 10x10 wood block puzzle with Rotate, Hold, golden combo clears &amp; tactile wood-clack WebAudio SFX.">
+  <meta name="twitter:image" content="https://buiphucminhtam.github.io/megado-games/assets/q_blocks/screenshot_01.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Q Blocks: Wood Block Puzzle (Playable HTML5 Demo)","url":"https://buiphucminhtam.github.io/megado-games/play/q-blocks/","genre":"Puzzle","operatingSystem":"Web Browser, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Megado Studio","url":"https://buiphucminhtam.github.io/megado-games/"}}</script>
+  <style>
+    :root {
+      --wood-bg: #261207;
+      --wood-frame: #6f3f1b;
+      --wood-panel: #3a1a0a;
+      --wood-gold: #e7b56b;
+      --cream: #fff5e4;
+      --muted: #d9bfa0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #5c3114 0%, #261207 72%);
+      color: var(--cream);
+      font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .top-bar {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: var(--wood-gold);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .chip-btn {
+      background: rgba(255, 232, 198, 0.12);
+      color: var(--cream);
+      border: 1px solid rgba(231, 181, 107, 0.42);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip-btn--cta {
+      background: linear-gradient(180deg, #e7a544 0%, #ba6a18 100%);
+      color: #261207;
+      border-color: #f9d799;
+    }
+    .stage {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 6px 12px 24px;
+    }
+    .cabinet {
+      background: linear-gradient(180deg, #9b6534 0%, #6d3e1a 100%);
+      border: 2px solid #d49c53;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 210, 0.35);
+    }
+    .hud-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .score-pill {
+      background: #2f1306;
+      border: 2px solid #c98f46;
+      border-radius: 12px;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .score-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--wood-gold);
+      display: block;
+    }
+    .score-val {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .challenge-bar {
+      background: #2b1106;
+      border: 1px solid #b57c37;
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+    .challenge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--cream);
+    }
+    .progress-track {
+      height: 10px;
+      background: #1a0903;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #6b3f1a;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 100%);
+      transition: width 0.25s ease;
+    }
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #2b1206;
+      border: 3px solid #4d250d;
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #qblocks-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #f3d7a8 0%, #cc9855 100%);
+      color: #2f1406;
+      border: 2px solid #592c0e;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #4a2209;
+    }
+    .tool-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .tool-btn.is-armed {
+      outline: 3px solid #fde047;
+    }
+    .status-hint {
+      font-size: 0.78rem;
+      color: #ffefd6;
+      text-align: right;
+      flex: 1;
+    }
+    .dock-grid {
+      display: grid;
+      grid-template-columns: 3fr 1.15fr;
+      gap: 8px;
+    }
+    .tray-box, .hold-box {
+      background: #2b1106;
+      border: 2px solid #b57c37;
+      border-radius: 14px;
+      padding: 6px;
+      position: relative;
+      touch-action: none;
+    }
+    .dock-label {
+      position: absolute;
+      top: 4px;
+      left: 8px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--wood-gold);
+      pointer-events: none;
+    }
+    .tray-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding-top: 14px;
+    }
+    .piece-slot {
+      height: 82px;
+      border-radius: 10px;
+      background: rgba(255, 224, 178, 0.04);
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+    .piece-slot.is-selected {
+      border-color: #fde047;
+      background: rgba(253, 224, 71, 0.14);
+    }
+    .piece-slot canvas {
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+    }
+    .hold-inner {
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #drag-ghost {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 8, 3, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-bg[hidden] { display: none; }
+    .modal-box {
+      background: linear-gradient(180deg, #fff9f0 0%, #f4e6d2 100%);
+      color: #241208;
+      border: 2px solid #d49c53;
+      border-radius: 22px;
+      max-width: 410px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal-box h2 { margin: 0 0 6px; font-size: 1.45rem; }
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .stat-tile {
+      background: #fff;
+      border: 1px solid #e2ceb3;
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .stat-tile span { display: block; font-size: 0.72rem; color: #7a5b3e; font-weight: 700; }
+    .stat-tile strong { font-size: 1.15rem; }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-primary { background: #261207; color: #fff; }
+    .cta-wood { background: linear-gradient(180deg, #d7822e 0%, #a55414 100%); color: #fff; }
+    .cta-soft { background: #e8dac6; color: #261207; }
+    .qr-wrap {
+      margin: 12px auto 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid #e2ceb3;
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .qr-wrap small { font-size: 0.75rem; color: #6e5237; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back-link" href="../../index.html">&larr; Megado Studio</a>
+    <div class="top-actions">
+      <button type="button" id="btn-sound" class="chip-btn" aria-pressed="true">Sound: ON</button>
+      <button type="button" id="btn-restart" class="chip-btn">New Run</button>
+      <button type="button" id="btn-full-game" class="chip-btn chip-btn--cta">Full Offline Game</button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div class="cabinet">
+      <div class="hud-row">
+        <div class="score-pill">
+          <span class="score-label">&#9813; Best</span>
+          <span class="score-val" id="val-best">0</span>
+        </div>
+        <div class="score-pill">
+          <span class="score-label">Score</span>
+          <span class="score-val" id="val-score">0</span>
+        </div>
+        <div class="score-pill" style="min-width:74px;">
+          <span class="score-label">Lines</span>
+          <span class="score-val" id="val-lines">0</span>
+        </div>
+      </div>
+
+      <div class="challenge-bar">
+        <div class="challenge-top">
+          <span>Daily Challenge: Clear 3 lines!</span>
+          <span id="challenge-count">0 / 3</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="challenge-fill"></div></div>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="qblocks-canvas" width="500" height="500" aria-label="Q Blocks 10x10 wood puzzle board"></canvas>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" id="btn-rotate" class="tool-btn">
+          &#8635; Rotate (<span id="val-rotates">3</span>)
+        </button>
+        <button type="button" id="btn-hold" class="tool-btn">
+          &#8644; Hold
+        </button>
+        <div class="status-hint" id="hint-text">Drag any wood piece onto the 10&times;10 board (or tap piece &rarr; tap board).</div>
+      </div>
+
+      <div class="dock-grid">
+        <div class="tray-box">
+          <span class="dock-label">Pieces</span>
+          <div class="tray-slots" id="tray-slots">
+            <div class="piece-slot" data-slot="0" role="button" tabindex="0" aria-label="Tray piece 1"><canvas width="80" height="80"></canvas></div>
+            <div class="piece-slot" data-slot="1" role="button" tabindex="0" aria-label="Tray piece 2"><canvas width="80" height="80"></canvas></div>
+            <div class="piece-slot" data-slot="2" role="button" tabindex="0" aria-label="Tray piece 3"><canvas width="80" height="80"></canvas></div>
+          </div>
+        </div>
+        <div class="hold-box">
+          <span class="dock-label">Hold</span>
+          <div class="hold-inner">
+            <div class="piece-slot" id="hold-slot" data-slot="hold" role="button" tabindex="0" aria-label="Hold slot" style="width:100%;"><canvas width="80" height="80"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <canvas id="drag-ghost" width="220" height="220"></canvas>
+
+  <div id="qb-modal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="qb-modal-title">
+    <div class="modal-box">
+      <img src="../../assets/q_blocks/icon.png" alt="Q Blocks icon" width="64" height="64" style="margin:0 auto 8px;border-radius:16px;">
+      <h2 id="qb-modal-title">Awesome Combo!</h2>
+      <p id="qb-modal-msg" style="margin:0;color:#5c422a;font-size:0.93rem;">
+        Enjoying Q Blocks? Get the full 4.64&#9733; offline app with Adventure Mode, unlimited daily boards &amp; zero Wi-Fi needed!
+      </p>
+      <div class="modal-stats">
+        <div class="stat-tile"><span>Score</span><strong id="m-score">0</strong></div>
+        <div class="stat-tile"><span>Lines</span><strong id="m-lines">0</strong></div>
+        <div class="stat-tile"><span>Best</span><strong id="m-best">0</strong></div>
+      </div>
+      <div class="cta-stack">
+        <button type="button" id="btn-copy-score" class="cta-btn cta-wood">Copy Shareable Score</button>
+        <a id="cta-ios" class="cta-btn cta-primary" href="https://apps.apple.com/us/app/wood-block-puzzle-q-block/id1661653768?ct=web_demo_q_blocks_playab_dbd7&amp;mt=8" target="_blank" rel="noopener">Download Free on App Store (iOS)</a>
+        <a id="cta-android" class="cta-btn cta-primary" href="https://play.google.com/store/apps/details?id=wood.block.puzzle.woodyblockpuzzle&amp;referrer=utm_source%3Dweb_demo_qblocks%26utm_medium%3Dweb%26utm_campaign%3Dq_blocks_playable" target="_blank" rel="noopener">Get Free on Google Play (Android)</a>
+        <button type="button" id="btn-keep-playing" class="cta-btn cta-soft">Keep Playing</button>
+      </div>
+      <div id="qb-qr-box" class="qr-wrap">
+        <div id="qb-qr-svg"></div>
+        <small>Desktop player? Scan QR for instant mobile download</small>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* Megado Studio Pure-JS ISO/IEC 18004 Inline SVG QR Generator ($0, zero CDN) */
+window.MegadoQR = (function () {
+  "use strict";
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) {
+    EXP[i] = x;
+    LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+  function rsGenPoly(ecLen) {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsRemainder(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const rem = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      rem.copyWithin(0, 1);
+      rem[ecLen - 1] = 0;
+      if (factor) {
+        for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  const VERSIONS = [
+    null,
+    [1, 19, 7, 1, 19, 0, 0, []],
+    [2, 34, 10, 1, 34, 0, 0, [6, 18]],
+    [3, 55, 15, 1, 55, 0, 0, [6, 22]],
+    [4, 80, 20, 1, 80, 0, 0, [6, 26]],
+    [5, 108, 26, 1, 108, 0, 0, [6, 30]],
+    [6, 136, 18, 2, 68, 0, 0, [6, 34]],
+    [7, 156, 20, 2, 78, 0, 0, [6, 22, 38]],
+    [8, 194, 24, 2, 97, 0, 0, [6, 24, 42]],
+    [9, 232, 30, 2, 116, 0, 0, [6, 26, 46]],
+    [10, 274, 18, 2, 68, 2, 69, [6, 28, 50]],
+  ];
+
+  const FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+  const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+
+  function encode(rawText) {
+    let text = String(rawText || "");
+    let bytes = Array.from(new TextEncoder().encode(text));
+    if (bytes.length > 270) {
+      text = text.split("?")[0];
+      bytes = Array.from(new TextEncoder().encode(text)).slice(0, 270);
+    }
+    let spec = null;
+    for (let v = 1; v < VERSIONS.length; v++) {
+      const ccBits = v <= 9 ? 8 : 16;
+      const cap = VERSIONS[v][1] - Math.ceil((4 + ccBits) / 8);
+      if (bytes.length <= cap) {
+        spec = VERSIONS[v];
+        break;
+      }
+    }
+    if (!spec) spec = VERSIONS[10];
+    const [ver, totalData, ecPerBlock, g1Count, g1Data, g2Count, g2Data, align] = spec;
+    const size = 17 + ver * 4;
+
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const totalBits = totalData * 8;
+    for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    for (let i = 0; bits.length < totalBits; i++) pushBits(padBytes[i & 1], 8);
+
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      codewords.push(b);
+    }
+
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < g1Count; i++) {
+      const blk = codewords.slice(offset, offset + g1Data);
+      offset += g1Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlock)));
+    }
+    for (let i = 0; i < g2Count; i++) {
+      const blk = codewords.slice(offset, offset + g2Data);
+      offset += g2Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlock)));
+    }
+
+    const finalBytes = [];
+    const maxDataLen = Math.max(g1Data, g2Data);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let k = 0; k < dataBlocks.length; k++) {
+        if (i < dataBlocks[k].length) finalBytes.push(dataBlocks[k][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlock; i++) {
+      for (let k = 0; k < ecBlocks.length; k++) finalBytes.push(ecBlocks[k][i]);
+    }
+    const finalBits = [];
+    for (let i = 0; i < finalBytes.length; i++) {
+      for (let j = 7; j >= 0; j--) finalBits.push((finalBytes[i] >> j) & 1);
+    }
+
+    const mod = Array.from({ length: size }, () => new Int8Array(size));
+    const isFn = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFn = (r, c, dark) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mod[r][c] = dark ? 1 : 0;
+        isFn[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const on =
+            dr >= 0 &&
+            dr <= 6 &&
+            dc >= 0 &&
+            dc <= 6 &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFn(r, c, on);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setFn(6, i, (i & 1) === 0);
+      setFn(i, 6, (i & 1) === 0);
+    }
+
+    for (let a = 0; a < align.length; a++) {
+      for (let b = 0; b < align.length; b++) {
+        const r0 = align[a];
+        const c0 = align[b];
+        if (isFn[r0][c0]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFn(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < 9; i++) {
+      if (!isFn[8][i]) isFn[8][i] = 1;
+      if (!isFn[i][8]) isFn[i][8] = 1;
+    }
+    for (let i = size - 8; i < size; i++) {
+      isFn[8][i] = 1;
+      isFn[i][8] = 1;
+    }
+    setFn(size - 8, 8, true);
+
+    if (ver >= 7) {
+      const vi = VER_INFO[ver];
+      for (let i = 0; i < 18; i++) {
+        const bit = (vi >> i) & 1;
+        const r = Math.floor(i / 3);
+        const c = size - 11 + (i % 3);
+        setFn(r, c, bit);
+        setFn(c, r, bit);
+      }
+    }
+
+    let bitIdx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      const upward = (((size - 1 - right) >> 1) & 1) === 0;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (!isFn[r][c]) {
+            mod[r][c] = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+          }
+        }
+      }
+    }
+
+    const masks = [
+      (r, c) => (r + c) % 2 === 0,
+      (r, c) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+    ];
+
+    const applyMask = (mIdx) => {
+      const grid = mod.map((row, r) =>
+        row.map((v, c) => (!isFn[r][c] && masks[mIdx](r, c) ? v ^ 1 : v))
+      );
+      const fmt = FORMAT_L[mIdx];
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i <= 14; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      return grid;
+    };
+
+    const penalty = (g) => {
+      let score = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (g[r][c] === g[r][c - 1]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (g[r][c] === g[r - 1][c]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          if (g[r][c] === g[r][c + 1] && g[r][c] === g[r + 1][c] && g[r][c] === g[r + 1][c + 1]) {
+            score += 3;
+          }
+        }
+      }
+      return score;
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const g = applyMask(m);
+      const s = penalty(g);
+      if (s < bestScore) {
+        bestScore = s;
+        bestGrid = g;
+      }
+    }
+    return { size, grid: bestGrid, version: ver };
+  }
+
+  function toSVG(text, px) {
+    const sizePx = px || 168;
+    const res = encode(text);
+    const q = 4;
+    const dim = res.size + q * 2;
+    let d = "";
+    for (let r = 0; r < res.size; r++) {
+      for (let c = 0; c < res.size; c++) {
+        if (res.grid[r][c]) d += "M" + (c + q) + "," + (r + q) + "h1v1h-1z";
+      }
+    }
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
+      dim +
+      " " +
+      dim +
+      '" width="' +
+      sizePx +
+      '" height="' +
+      sizePx +
+      '" role="img" aria-label="Scan QR code on mobile">' +
+      '<rect width="' +
+      dim +
+      '" height="' +
+      dim +
+      '" fill="#ffffff" rx="2"/>' +
+      '<path d="' +
+      d +
+      '" fill="#1f1814"/></svg>'
+    );
+  }
+
+  return { encode: encode, toSVG: toSVG };
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const STORE = {"iosBase": "https://apps.apple.com/us/app/wood-block-puzzle-q-block/id1661653768", "androidBase": "https://play.google.com/store/apps/details?id=wood.block.puzzle.woodyblockpuzzle", "iosHref": "https://apps.apple.com/us/app/wood-block-puzzle-q-block/id1661653768?ct=web_demo_q_blocks_playab_dbd7&mt=8", "androidHref": "https://play.google.com/store/apps/details?id=wood.block.puzzle.woodyblockpuzzle&referrer=utm_source%3Dweb_demo_qblocks%26utm_medium%3Dweb%26utm_campaign%3Dq_blocks_playable", "pageUrl": "https://buiphucminhtam.github.io/megado-games/play/q-blocks/", "pt": ""};
+  const GRID = 10;
+  const BEST_KEY = "megado_qblocks_best_v1";
+
+  // Classic 10x10 wood block polyomino catalog (weighted for fair, combo-rich runs)
+  const SHAPES = [
+    [[0, 0]],
+    [[0, 0], [0, 1]],
+    [[0, 0], [1, 0]],
+    [[0, 0], [0, 1], [0, 2]],
+    [[0, 0], [1, 0], [2, 0]],
+    [[0, 0], [0, 1], [0, 2], [0, 3]],
+    [[0, 0], [1, 0], [2, 0], [3, 0]],
+    [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4]],
+    [[0, 0], [0, 1], [1, 0], [1, 1]],
+    [[0, 0], [1, 0], [1, 1]],
+    [[0, 0], [0, 1], [1, 0]],
+    [[0, 0], [0, 1], [1, 1], [2, 1]],
+    [[0, 1], [1, 1], [2, 1], [2, 0]],
+    [[0, 0], [0, 1], [0, 2], [1, 1]],
+    [[0, 0], [0, 1], [1, 1], [1, 2]],
+    [[0, 0], [0, 1], [0, 2], [1, 0], [2, 0]],
+    [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]
+  ];
+
+  const canvas = document.getElementById("qblocks-canvas");
+  const ctx = canvas.getContext("2d");
+  const ghostCanvas = document.getElementById("drag-ghost");
+  const ghostCtx = ghostCanvas.getContext("2d");
+
+  const valScore = document.getElementById("val-score");
+  const valBest = document.getElementById("val-best");
+  const valLines = document.getElementById("val-lines");
+  const valRotates = document.getElementById("val-rotates");
+  const challengeCount = document.getElementById("challenge-count");
+  const challengeFill = document.getElementById("challenge-fill");
+  const hintText = document.getElementById("hint-text");
+  const btnRotate = document.getElementById("btn-rotate");
+  const btnHold = document.getElementById("btn-hold");
+  const btnSound = document.getElementById("btn-sound");
+  const btnRestart = document.getElementById("btn-restart");
+  const btnFullGame = document.getElementById("btn-full-game");
+
+  const modal = document.getElementById("qb-modal");
+  const modalTitle = document.getElementById("qb-modal-title");
+  const modalMsg = document.getElementById("qb-modal-msg");
+  const mScore = document.getElementById("m-score");
+  const mLines = document.getElementById("m-lines");
+  const mBest = document.getElementById("m-best");
+  const btnCopyScore = document.getElementById("btn-copy-score");
+  const btnKeepPlaying = document.getElementById("btn-keep-playing");
+
+  const slotEls = [
+    document.querySelector('[data-slot="0"]'),
+    document.querySelector('[data-slot="1"]'),
+    document.querySelector('[data-slot="2"]')
+  ];
+  const holdSlotEl = document.getElementById("hold-slot");
+
+  // WebAudio procedural wood SFX
+  let audioCtx = null;
+  let soundOn = true;
+  function ensureAudio() {
+    if (!soundOn) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playWoodClack(pitch) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(pitch || 195, now);
+    osc.frequency.exponentialRampToValueAtTime(72, now + 0.065);
+    gain.gain.setValueAtTime(0.28, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.08);
+  }
+
+  function playComboChime(linesCleared) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    const count = Math.min(notes.length, linesCleared + 2);
+    const now = ac.currentTime;
+    for (let i = 0; i < count; i++) {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(notes[i], now + i * 0.065);
+      gain.gain.setValueAtTime(0.18, now + i * 0.065);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.28);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now + i * 0.065);
+      osc.stop(now + i * 0.065 + 0.3);
+    }
+  }
+
+  function playGameOverTone() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    [330, 261.6, 196].forEach(function (f, i) {
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(f, now + i * 0.11);
+      g.gain.setValueAtTime(0.16, now + i * 0.11);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(now + i * 0.11);
+      osc.stop(now + i * 0.11 + 0.24);
+    });
+  }
+
+  let board = [];
+  let tray = [null, null, null];
+  let heldPiece = null;
+  let selectedSource = null; // 0, 1, 2, or "hold"
+  let score = 0;
+  let best = 0;
+  let totalLines = 0;
+  let rotatesLeft = 3;
+  let comboMilestoneShown = false;
+  let gameOver = false;
+
+  let particles = [];
+  let popups = [];
+  let flashCells = [];
+
+  let dragState = null; // { source, piece, pointerId, clientX, clientY, isTouch, hoverR, hoverC }
+
+  function loadBest() {
+    try {
+      best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
+    } catch (_) {
+      best = 0;
+    }
+  }
+
+  function saveBest() {
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem(BEST_KEY, String(best)); } catch (_) {}
+    }
+  }
+
+  function normalizeCells(cells) {
+    const minR = Math.min.apply(null, cells.map(function (p) { return p[0]; }));
+    const minC = Math.min.apply(null, cells.map(function (p) { return p[1]; }));
+    return cells.map(function (p) { return [p[0] - minR, p[1] - minC]; });
+  }
+
+  function rotateCellsCW(cells) {
+    return normalizeCells(cells.map(function (p) { return [p[1], -p[0]]; }));
+  }
+
+  function cloneShape(cells) {
+    return cells.map(function (p) { return [p[0], p[1]]; });
+  }
+
+  function randomPiece() {
+    const idx = Math.floor(Math.random() * SHAPES.length);
+    return cloneShape(SHAPES[idx]);
+  }
+
+  function refillTrayIfEmpty() {
+    if (tray[0] || tray[1] || tray[2]) return;
+    tray = [randomPiece(), randomPiece(), randomPiece()];
+    // Guarantee at least one piece in a fresh tray fits somewhere on the current board if space exists
+    if (!anyFitsWithTray()) {
+      tray[0] = [[0, 0], [0, 1]];
+      if (!canFitAnywhere(tray[0])) tray[0] = [[0, 0]];
+    }
+  }
+
+  function canPlace(cells, r0, c0) {
+    for (let i = 0; i < cells.length; i++) {
+      const r = r0 + cells[i][0];
+      const c = c0 + cells[i][1];
+      if (r < 0 || r >= GRID || c < 0 || c >= GRID) return false;
+      if (board[r][c]) return false;
+    }
+    return true;
+  }
+
+  function canFitAnywhere(cells) {
+    if (!cells) return false;
+    for (let r = 0; r < GRID; r++) {
+      for (let c = 0; c < GRID; c++) {
+        if (canPlace(cells, r, c)) return true;
+      }
+    }
+    return false;
+  }
+
+  function anyFitsWithTray() {
+    for (let i = 0; i < 3; i++) {
+      if (canFitAnywhere(tray[i])) return true;
+    }
+    return false;
+  }
+
+  function anyLegalMoveExists() {
+    const pool = tray.filter(Boolean);
+    if (heldPiece) pool.push(heldPiece);
+    for (let i = 0; i < pool.length; i++) {
+      let cur = pool[i];
+      if (canFitAnywhere(cur)) return true;
+      if (rotatesLeft > 0) {
+        for (let rot = 0; rot < 3; rot++) {
+          cur = rotateCellsCW(cur);
+          if (canFitAnywhere(cur)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function getPieceBySource(src) {
+    if (src === "hold") return heldPiece;
+    if (src === 0 || src === 1 || src === 2) return tray[src];
+    return null;
+  }
+
+  function setPieceBySource(src, piece) {
+    if (src === "hold") heldPiece = piece;
+    else if (src === 0 || src === 1 || src === 2) tray[src] = piece;
+  }
+
+  function drawWoodCell(targetCtx, x, y, size, highlight) {
+    const pad = Math.max(1.5, size * 0.055);
+    const rx = x + pad;
+    const ry = y + pad;
+    const s = size - pad * 2;
+    const grad = targetCtx.createLinearGradient(rx, ry, rx + s, ry + s);
+    if (highlight) {
+      grad.addColorStop(0, "#ffe4ad");
+      grad.addColorStop(0.55, "#e0ac67");
+      grad.addColorStop(1, "#b87933");
+    } else {
+      grad.addColorStop(0, "#e9cba0");
+      grad.addColorStop(0.5, "#caa06c");
+      grad.addColorStop(1, "#9f6e3a");
+    }
+    targetCtx.fillStyle = grad;
+    targetCtx.fillRect(rx, ry, s, s);
+
+    // Classic diagonal wood bevel matching Q Blocks store art
+    targetCtx.fillStyle = "rgba(255, 248, 232, 0.38)";
+    targetCtx.beginPath();
+    targetCtx.moveTo(rx, ry);
+    targetCtx.lineTo(rx + s, ry);
+    targetCtx.lineTo(rx, ry + s);
+    targetCtx.closePath();
+    targetCtx.fill();
+
+    // Inner beveled face
+    const inset = s * 0.16;
+    targetCtx.fillStyle = highlight ? "rgba(248, 212, 148, 0.65)" : "rgba(218, 178, 126, 0.58)";
+    targetCtx.fillRect(rx + inset, ry + inset, s - inset * 2, s - inset * 2);
+
+    // Subtle wood grain line
+    targetCtx.strokeStyle = "rgba(92, 46, 14, 0.22)";
+    targetCtx.lineWidth = 1;
+    targetCtx.beginPath();
+    targetCtx.moveTo(rx + inset, ry + s * 0.42);
+    targetCtx.lineTo(rx + s - inset, ry + s * 0.42);
+    targetCtx.stroke();
+
+    targetCtx.strokeStyle = highlight ? "#fff5bf" : "#4b230a";
+    targetCtx.lineWidth = highlight ? 2 : 1.5;
+    targetCtx.strokeRect(rx, ry, s, s);
+  }
+
+  function renderMiniPiece(slotEl, cells) {
+    const c = slotEl.querySelector("canvas");
+    const cctx = c.getContext("2d");
+    cctx.clearRect(0, 0, c.width, c.height);
+    if (!cells) return;
+    const maxR = Math.max.apply(null, cells.map(function (p) { return p[0]; })) + 1;
+    const maxC = Math.max.apply(null, cells.map(function (p) { return p[1]; })) + 1;
+    const cellSz = Math.min(16, Math.floor(66 / Math.max(maxR, maxC, 2)));
+    const ox = Math.floor((c.width - maxC * cellSz) / 2);
+    const oy = Math.floor((c.height - maxR * cellSz) / 2);
+    for (let i = 0; i < cells.length; i++) {
+      drawWoodCell(cctx, ox + cells[i][1] * cellSz, oy + cells[i][0] * cellSz, cellSz, false);
+    }
+  }
+
+  function renderDock() {
+    for (let i = 0; i < 3; i++) {
+      slotEls[i].classList.toggle("is-selected", selectedSource === i);
+      renderMiniPiece(slotEls[i], tray[i]);
+    }
+    holdSlotEl.classList.toggle("is-selected", selectedSource === "hold");
+    renderMiniPiece(holdSlotEl, heldPiece);
+
+    valScore.textContent = score.toLocaleString();
+    valBest.textContent = best.toLocaleString();
+    valLines.textContent = String(totalLines);
+    valRotates.textContent = String(rotatesLeft);
+    btnRotate.disabled = rotatesLeft <= 0 || gameOver;
+    const goalLines = Math.min(3, totalLines);
+    challengeCount.textContent = goalLines + " / 3" + (totalLines >= 3 ? " ✓" : "");
+    challengeFill.style.width = Math.min(100, (totalLines / 3) * 100) + "%";
+  }
+
+  function spawnLineBurst(cellsToClear) {
+    const cellPx = canvas.width / GRID;
+    for (let i = 0; i < cellsToClear.length; i++) {
+      const r = cellsToClear[i][0];
+      const c = cellsToClear[i][1];
+      flashCells.push({ r: r, c: c, alpha: 1.0 });
+      const cx = (c + 0.5) * cellPx;
+      const cy = (r + 0.5) * cellPx;
+      for (let p = 0; p < 4; p++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.6 + Math.random() * 3.8;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.0,
+          size: 3 + Math.random() * 4,
+          life: 1.0,
+          color: p % 2 === 0 ? "#fde047" : "#f59e0b"
+        });
+      }
+    }
+  }
+
+  function openModal(title, msg, isGameOver) {
+    modalTitle.textContent = title;
+    modalMsg.textContent = msg;
+    mScore.textContent = score.toLocaleString();
+    mLines.textContent = String(totalLines);
+    mBest.textContent = best.toLocaleString();
+    btnKeepPlaying.textContent = isGameOver ? "Play Again" : "Keep Playing";
+    btnKeepPlaying.dataset.restart = isGameOver ? "1" : "0";
+    btnCopyScore.textContent = "Copy Shareable Score";
+    modal.hidden = false;
+  }
+
+  function placePiece(source, r0, c0) {
+    const cells = getPieceBySource(source);
+    if (!cells || !canPlace(cells, r0, c0)) return false;
+
+    for (let i = 0; i < cells.length; i++) {
+      board[r0 + cells[i][0]][c0 + cells[i][1]] = 1;
+    }
+    setPieceBySource(source, null);
+    selectedSource = null;
+
+    let gained = cells.length * 10;
+    playWoodClack(215);
+
+    // Detect ALL full rows and full columns simultaneously
+    const fullRows = [];
+    const fullCols = [];
+    for (let r = 0; r < GRID; r++) {
+      let ok = true;
+      for (let c = 0; c < GRID; c++) if (!board[r][c]) { ok = false; break; }
+      if (ok) fullRows.push(r);
+    }
+    for (let c = 0; c < GRID; c++) {
+      let ok = true;
+      for (let r = 0; r < GRID; r++) if (!board[r][c]) { ok = false; break; }
+      if (ok) fullCols.push(c);
+    }
+
+    const clearedCount = fullRows.length + fullCols.length;
+    if (clearedCount > 0) {
+      const clearedSet = new Set();
+      const clearedList = [];
+      fullRows.forEach(function (r) {
+        for (let c = 0; c < GRID; c++) {
+          const k = r + "," + c;
+          if (!clearedSet.has(k)) { clearedSet.add(k); clearedList.push([r, c]); }
+        }
+      });
+      fullCols.forEach(function (c) {
+        for (let r = 0; r < GRID; r++) {
+          const k = r + "," + c;
+          if (!clearedSet.has(k)) { clearedSet.add(k); clearedList.push([r, c]); }
+        }
+      });
+      clearedList.forEach(function (rc) { board[rc[0]][rc[1]] = 0; });
+      spawnLineBurst(clearedList);
+
+      const bonus = clearedCount * 100 * clearedCount;
+      gained += bonus;
+      totalLines += clearedCount;
+      if (clearedCount >= 2 && rotatesLeft < 5) rotatesLeft += 1;
+
+      const label = clearedCount >= 3 ? clearedCount + "x MEGA COMBO! +" + bonus : clearedCount === 2 ? "2x COMBO! +" + bonus : "LINE CLEAR! +" + bonus;
+      popups.push({
+        text: label,
+        x: canvas.width / 2,
+        y: canvas.height * 0.45,
+        life: 1.0
+      });
+      playComboChime(clearedCount);
+      hintText.textContent = label + (clearedCount >= 2 ? " (+1 Rotate earned!)" : "");
+    } else {
+      hintText.textContent = "Placed! Stack lines to trigger golden multi-line combos.";
+    }
+
+    score += gained;
+    saveBest();
+    refillTrayIfEmpty();
+    renderDock();
+
+    if (!anyLegalMoveExists()) {
+      gameOver = true;
+      playGameOverTone();
+      setTimeout(function () {
+        openModal(
+          "No Moves Left — Score: " + score.toLocaleString(),
+          "Great run! Download Q Blocks (4.64★) free to unlock Adventure Mode, offline play & daily challenges.",
+          true
+        );
+      }, 420);
+      return true;
+    }
+
+    if (totalLines >= 2 && !comboMilestoneShown) {
+      comboMilestoneShown = true;
+      setTimeout(function () {
+        if (!gameOver) {
+          openModal(
+            totalLines >= 3 ? "Daily Challenge Complete!" : "Nice " + totalLines + "-Line Streak!",
+            "You're a natural! Grab the full 4.64★ Q Blocks app free on iOS & Android — 100% offline.",
+            false
+          );
+        }
+      }, 550);
+    }
+    return true;
+  }
+
+  function renderBoard() {
+    const w = canvas.width;
+    const cell = w / GRID;
+    ctx.fillStyle = "#2b1206";
+    ctx.fillRect(0, 0, w, w);
+
+    // Recessed dark wood grid
+    for (let r = 0; r < GRID; r++) {
+      for (let c = 0; c < GRID; c++) {
+        ctx.fillStyle = (r + c) % 2 === 0 ? "#351708" : "#301407";
+        ctx.fillRect(c * cell + 1.5, r * cell + 1.5, cell - 3, cell - 3);
+        ctx.strokeStyle = "#48210d";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(c * cell + 1.5, r * cell + 1.5, cell - 3, cell - 3);
+        if (board[r][c]) {
+          drawWoodCell(ctx, c * cell, r * cell, cell, false);
+        }
+      }
+    }
+
+    // Hover placement ghost preview
+    if (dragState && dragState.hoverR !== null && dragState.hoverC !== null) {
+      const cells = dragState.piece;
+      const ok = canPlace(cells, dragState.hoverR, dragState.hoverC);
+      ctx.save();
+      ctx.globalAlpha = ok ? 0.85 : 0.35;
+      for (let i = 0; i < cells.length; i++) {
+        const rr = dragState.hoverR + cells[i][0];
+        const cc = dragState.hoverC + cells[i][1];
+        if (rr >= 0 && rr < GRID && cc >= 0 && cc < GRID) {
+          if (ok) {
+            drawWoodCell(ctx, cc * cell, rr * cell, cell, true);
+          } else {
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(cc * cell + 3, rr * cell + 3, cell - 6, cell - 6);
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    // Golden clear flashes
+    for (let i = flashCells.length - 1; i >= 0; i--) {
+      const f = flashCells[i];
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(f.c * cell + 2, f.r * cell + 2, cell - 4, cell - 4);
+      ctx.restore();
+      f.alpha -= 0.055;
+      if (f.alpha <= 0) flashCells.splice(i, 1);
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      ctx.restore();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.14;
+      p.life -= 0.035;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    // Floating score popups
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pop = popups[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pop.life);
+      ctx.font = "900 24px ui-rounded, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#3b1706";
+      ctx.strokeText(pop.text, pop.x, pop.y);
+      ctx.fillStyle = "#fde047";
+      ctx.fillText(pop.text, pop.x, pop.y);
+      ctx.restore();
+      pop.y -= 1.2;
+      pop.life -= 0.018;
+      if (pop.life <= 0) popups.splice(i, 1);
+    }
+
+    requestAnimationFrame(renderBoard);
+  }
+
+  function drawGhostPiece(cells, cellPx) {
+    const maxR = Math.max.apply(null, cells.map(function (p) { return p[0]; })) + 1;
+    const maxC = Math.max.apply(null, cells.map(function (p) { return p[1]; })) + 1;
+    ghostCanvas.width = Math.ceil(maxC * cellPx + 12);
+    ghostCanvas.height = Math.ceil(maxR * cellPx + 12);
+    ghostCanvas.style.width = ghostCanvas.width + "px";
+    ghostCanvas.style.height = ghostCanvas.height + "px";
+    ghostCtx.clearRect(0, 0, ghostCanvas.width, ghostCanvas.height);
+    for (let i = 0; i < cells.length; i++) {
+      drawWoodCell(ghostCtx, 6 + cells[i][1] * cellPx, 6 + cells[i][0] * cellPx, cellPx, true);
+    }
+  }
+
+  function computeBoardHover(clientX, clientY, cells, isTouch) {
+    const rect = canvas.getBoundingClientRect();
+    const cellPx = rect.width / GRID;
+    const liftY = isTouch ? cellPx * 1.85 : 0;
+    const maxR = Math.max.apply(null, cells.map(function (p) { return p[0]; })) + 1;
+    const maxC = Math.max.apply(null, cells.map(function (p) { return p[1]; })) + 1;
+    const gx = clientX - rect.left - (maxC * cellPx) / 2;
+    const gy = clientY - liftY - rect.top - (maxR * cellPx) / 2;
+    const c0 = Math.round(gx / cellPx);
+    const r0 = Math.round(gy / cellPx);
+    if (c0 < -1 || c0 >= GRID || r0 < -1 || r0 >= GRID) return { r: null, c: null, liftY: liftY };
+    return { r: r0, c: c0, liftY: liftY };
+  }
+
+  function startDrag(source, ev) {
+    if (gameOver) return;
+    const piece = getPieceBySource(source);
+    if (!piece) return;
+    ev.preventDefault();
+    ensureAudio();
+    playWoodClack(310);
+    selectedSource = source;
+    renderDock();
+
+    const rect = canvas.getBoundingClientRect();
+    const cellPx = rect.width / GRID;
+    const isTouch = ev.pointerType === "touch";
+    drawGhostPiece(piece, cellPx);
+    const h = computeBoardHover(ev.clientX, ev.clientY, piece, isTouch);
+    ghostCanvas.style.left = ev.clientX + "px";
+    ghostCanvas.style.top = (ev.clientY - h.liftY) + "px";
+    ghostCanvas.style.display = "block";
+    dragState = {
+      source: source,
+      piece: piece,
+      pointerId: ev.pointerId,
+      isTouch: isTouch,
+      startX: ev.clientX,
+      startY: ev.clientY,
+      moved: false,
+      hoverR: h.r,
+      hoverC: h.c
+    };
+  }
+
+  slotEls.forEach(function (el, idx) {
+    el.addEventListener("pointerdown", function (ev) { startDrag(idx, ev); });
+  });
+  holdSlotEl.addEventListener("pointerdown", function (ev) {
+    if (heldPiece) {
+      startDrag("hold", ev);
+    } else if (selectedSource === 0 || selectedSource === 1 || selectedSource === 2) {
+      doHoldSwap();
+    }
+  });
+
+  window.addEventListener("pointermove", function (ev) {
+    if (!dragState || ev.pointerId !== dragState.pointerId) return;
+    if (Math.hypot(ev.clientX - dragState.startX, ev.clientY - dragState.startY) > 6) {
+      dragState.moved = true;
+    }
+    const h = computeBoardHover(ev.clientX, ev.clientY, dragState.piece, dragState.isTouch);
+    dragState.hoverR = h.r;
+    dragState.hoverC = h.c;
+    ghostCanvas.style.left = ev.clientX + "px";
+    ghostCanvas.style.top = (ev.clientY - h.liftY) + "px";
+  });
+
+  window.addEventListener("pointerup", function (ev) {
+    if (!dragState || ev.pointerId !== dragState.pointerId) return;
+    const st = dragState;
+    dragState = null;
+    ghostCanvas.style.display = "none";
+
+    if (st.moved && st.hoverR !== null && st.hoverC !== null) {
+      if (canPlace(st.piece, st.hoverR, st.hoverC)) {
+        placePiece(st.source, st.hoverR, st.hoverC);
+      } else {
+        playWoodClack(120);
+        hintText.textContent = "Doesn't fit there — try Rotate or Hold!";
+      }
+    }
+  });
+
+  // Tap-to-place accessibility fallback on board
+  canvas.addEventListener("click", function (ev) {
+    if (gameOver || selectedSource === null) return;
+    const piece = getPieceBySource(selectedSource);
+    if (!piece) return;
+    const h = computeBoardHover(ev.clientX, ev.clientY, piece, false);
+    if (h.r !== null && h.c !== null && canPlace(piece, h.r, h.c)) {
+      placePiece(selectedSource, h.r, h.c);
+    }
+  });
+
+  function doRotate() {
+    if (gameOver || rotatesLeft <= 0) return;
+    let src = selectedSource;
+    if (src === null || !getPieceBySource(src)) {
+      src = tray[0] ? 0 : tray[1] ? 1 : tray[2] ? 2 : heldPiece ? "hold" : null;
+    }
+    const piece = getPieceBySource(src);
+    if (!piece) return;
+    setPieceBySource(src, rotateCellsCW(piece));
+    selectedSource = src;
+    rotatesLeft -= 1;
+    playWoodClack(370);
+    hintText.textContent = "Rotated! Drag or tap the board to place.";
+    renderDock();
+  }
+
+  function doHoldSwap() {
+    if (gameOver) return;
+    let src = selectedSource;
+    if (src === "hold" || src === null || !getPieceBySource(src)) {
+      src = tray[0] ? 0 : tray[1] ? 1 : tray[2] ? 2 : null;
+    }
+    if (src === null) return;
+    const tmp = heldPiece;
+    heldPiece = tray[src];
+    tray[src] = tmp;
+    refillTrayIfEmpty();
+    selectedSource = heldPiece ? "hold" : null;
+    playWoodClack(260);
+    hintText.textContent = "Swapped piece with Hold slot!";
+    renderDock();
+  }
+
+  btnRotate.addEventListener("click", doRotate);
+  btnHold.addEventListener("click", doHoldSwap);
+  btnSound.addEventListener("click", function () {
+    soundOn = !soundOn;
+    btnSound.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+    btnSound.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  });
+
+  function startNewGame() {
+    board = Array.from({ length: GRID }, function () { return new Array(GRID).fill(0); });
+    // Start with a lively 2-line setup teaser so players can feel a combo within their first 2-3 moves!
+    const seed = [
+      [8, 0], [8, 1], [8, 2], [8, 3], [8, 6], [8, 7], [8, 8], [8, 9],
+      [9, 0], [9, 1], [9, 2], [9, 3], [9, 6], [9, 7], [9, 8], [9, 9]
+    ];
+    seed.forEach(function (rc) { board[rc[0]][rc[1]] = 1; });
+    tray = [
+      [[0, 0], [0, 1], [1, 0], [1, 1]],
+      [[0, 0], [0, 1], [1, 1]],
+      [[0, 0], [1, 0], [2, 0]]
+    ];
+    heldPiece = null;
+    selectedSource = 0;
+    score = 0;
+    totalLines = 0;
+    rotatesLeft = 3;
+    comboMilestoneShown = false;
+    gameOver = false;
+    modal.hidden = true;
+    hintText.textContent = "Tip: Drop the 2x2 wood block into the bottom gap for an instant 2x Combo!";
+    renderDock();
+  }
+
+  btnRestart.addEventListener("click", startNewGame);
+  btnFullGame.addEventListener("click", function () {
+    openModal(
+      "Q Blocks: Full Offline Edition",
+      "Play unlimited 10x10 Classic & Adventure Mode offline on iOS & Android (4.64★ rated).",
+      false
+    );
+  });
+  btnKeepPlaying.addEventListener("click", function () {
+    if (btnKeepPlaying.dataset.restart === "1") startNewGame();
+    else modal.hidden = true;
+  });
+
+  btnCopyScore.addEventListener("click", function () {
+    const text =
+      "Q Blocks 10x10 Wood Puzzle Demo — Score: " +
+      score.toLocaleString() +
+      " | Lines: " +
+      totalLines +
+      " | Best: " +
+      best.toLocaleString() +
+      "! Can you beat me? " +
+      STORE.pageUrl;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btnCopyScore.textContent = "Score Copied! Paste anywhere";
+      }).catch(function () {
+        btnCopyScore.textContent = text;
+      });
+    } else {
+      btnCopyScore.textContent = "Score: " + score + " (" + totalLines + " lines)";
+    }
+  });
+
+  // Smart QR code on desktop modal
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+  const qrBox = document.getElementById("qb-qr-box");
+  const qrSvg = document.getElementById("qb-qr-svg");
+  if (isMobile && qrBox) {
+    qrBox.style.display = "none";
+  } else if (qrSvg && window.MegadoQR) {
+    qrSvg.innerHTML = window.MegadoQR.toSVG(STORE.pageUrl + "?utm_source=qblocks_demo_qr", 148);
+  }
+
+  // Patch incoming UTMs onto modal store CTAs
+  (function patchCtas() {
+    const sp = new URLSearchParams(window.location.search || "");
+    const src = (sp.get("utm_source") || sp.get("src") || "web_demo_qblocks").replace(/[^a-z0-9_-]/gi, "_").toLowerCase();
+    const ctaIos = document.getElementById("cta-ios");
+    const ctaAnd = document.getElementById("cta-android");
+    if (ctaIos && STORE.iosBase) {
+      const u = new URL(STORE.iosBase);
+      u.searchParams.delete("l");
+      if (STORE.pt) u.searchParams.set("pt", STORE.pt);
+      u.searchParams.set("ct", (src + "_qblocks").slice(0, 30));
+      u.searchParams.set("mt", "8");
+      ctaIos.setAttribute("href", u.toString());
+    }
+    if (ctaAnd && STORE.androidBase) {
+      const u = new URL(STORE.androidBase);
+      u.searchParams.set("referrer", "utm_source=" + src + "&utm_medium=playable&utm_campaign=q_blocks_demo");
+      ctaAnd.setAttribute("href", u.toString());
+    }
+  })();
+
+  loadBest();
+  startNewGame();
+  requestAnimationFrame(renderBoard);
+})();
+</script>
+</body>
+</html>

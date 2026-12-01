@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play Prism Exit 3-Level Color Block Jam Free — Megado Studio</title>
+  <meta name="description" content="Slide glowing neon blocks to matching colored doors in this 3-level HTML5 Canvas mini-demo of Prism Exit: Color Block Jam. Unlock all 110 levels free on iOS &amp; Android.">
+  <link rel="canonical" href="https://buiphucminhtam.github.io/megado-games/play/prism-exit/">
+  <meta property="og:site_name" content="Megado Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Play Prism Exit 3-Level Color Block Jam Free — Megado Studio">
+  <meta property="og:description" content="Slide glowing neon blocks to matching colored doors in this 3-level HTML5 Canvas mini-demo of Prism Exit: Color Block Jam. Unlock all 110 levels free on iOS &amp; Android.">
+  <meta property="og:url" content="https://buiphucminhtam.github.io/megado-games/play/prism-exit/">
+  <meta property="og:image" content="https://buiphucminhtam.github.io/megado-games/assets/prism_exit/screenshot_01.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Play Prism Exit 3-Level Color Block Jam Free — Megado Studio">
+  <meta name="twitter:description" content="Slide glowing neon blocks to matching colored doors in this 3-level HTML5 Canvas mini-demo of Prism Exit: Color Block Jam. Unlock all 110 levels free on iOS &amp; Android.">
+  <meta name="twitter:image" content="https://buiphucminhtam.github.io/megado-games/assets/prism_exit/screenshot_01.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Prism Exit: Color Block Jam (3-Level Playable Demo)","url":"https://buiphucminhtam.github.io/megado-games/play/prism-exit/","genre":"Puzzle","operatingSystem":"Web Browser, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Megado Studio","url":"https://buiphucminhtam.github.io/megado-games/"}}</script>
+  <style>
+    :root {
+      --bg-top: #1a1647;
+      --bg-bot: #0f0d2b;
+      --panel: #241f5c;
+      --border: #48409e;
+      --text: #f5f7ff;
+      --muted: #b8bce8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #2d2678 0%, var(--bg-bot) 75%);
+      color: var(--text);
+      font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .top-bar {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: #a5b4fc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .chip-btn {
+      background: rgba(165, 180, 252, 0.14);
+      color: var(--text);
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip-btn--cta {
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      border-color: #93c5fd;
+      color: #fff;
+    }
+    .stage {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 6px 12px 26px;
+    }
+    .shell {
+      background: linear-gradient(180deg, #252062 0%, #191544 100%);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+    .level-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lvl-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(165, 180, 252, 0.25);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 7px 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .lvl-tab.is-active {
+      background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+      color: #fff;
+      border-color: #a5b4fc;
+    }
+    .lvl-tab.is-cleared::after {
+      content: " ✓";
+      color: #4ade80;
+    }
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hud-box {
+      background: #141136;
+      border: 1px solid #3c3582;
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .hud-box span {
+      display: block;
+      font-size: 0.67rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hud-box strong {
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .banner-tip {
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(165, 180, 252, 0.3);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: #e0e7ff;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .canvas-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      touch-action: none;
+    }
+    #prism-canvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+      touch-action: none;
+      cursor: grab;
+    }
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: #2f2975;
+      color: #fff;
+      border: 1px solid #5952b3;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 40px);
+      grid-template-rows: repeat(2, 36px);
+      gap: 4px;
+      align-items: center;
+      justify-items: center;
+    }
+    .dpad button {
+      width: 40px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid #5952b3;
+      background: #1d1852;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .dpad button:active { background: #4338ca; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 28, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-bg[hidden] { display: none; }
+    .modal-box {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+      color: #17143a;
+      border: 2px solid #818cf8;
+      border-radius: 22px;
+      max-width: 410px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal-box h2 { margin: 0 0 6px; font-size: 1.45rem; }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-prism { background: linear-gradient(180deg, #4f46e5 0%, #312e81 100%); color: #fff; }
+    .cta-dark { background: #141136; color: #fff; }
+    .cta-soft { background: #dce2fb; color: #1e1b4b; }
+    .qr-wrap {
+      margin: 12px auto 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .qr-wrap small { font-size: 0.75rem; color: #4338ca; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back-link" href="../../index.html">&larr; Megado Studio</a>
+    <div style="display:flex;gap:6px;">
+      <button type="button" id="btn-sound" class="chip-btn" aria-pressed="true">Sound: ON</button>
+      <button type="button" id="btn-all-levels" class="chip-btn chip-btn--cta">All 110 Levels</button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div class="shell">
+      <div class="level-tabs" role="tablist" aria-label="Prism Exit demo levels">
+        <button type="button" class="lvl-tab is-active" data-level="0">Level 1</button>
+        <button type="button" class="lvl-tab" data-level="1">Level 2</button>
+        <button type="button" class="lvl-tab" data-level="2">Level 3</button>
+      </div>
+
+      <div class="hud">
+        <div class="hud-box"><span>Level</span><strong id="hud-level">1 / 3</strong></div>
+        <div class="hud-box"><span>Moves</span><strong id="hud-moves">0</strong></div>
+        <div class="hud-box"><span>Par</span><strong id="hud-par">4</strong></div>
+      </div>
+
+      <div class="banner-tip" id="banner-tip">Drag blocks (or tap + arrow keys) to slide each color out its matching gate!</div>
+
+      <div class="canvas-wrap">
+        <canvas id="prism-canvas" width="440" height="440" aria-label="Prism Exit sliding puzzle board"></canvas>
+      </div>
+
+      <div class="action-bar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btn-undo" class="ctrl-btn" disabled>&#8630; Undo</button>
+          <button type="button" id="btn-reset" class="ctrl-btn">&#8635; Reset</button>
+          <button type="button" id="btn-hint" class="ctrl-btn">&#10024; Hint</button>
+        </div>
+        <div class="dpad" aria-label="Arrow controls for selected block">
+          <div></div>
+          <button type="button" data-dir="top" aria-label="Slide up">&#9650;</button>
+          <div></div>
+          <button type="button" data-dir="left" aria-label="Slide left">&#9664;</button>
+          <button type="button" data-dir="bottom" aria-label="Slide down">&#9660;</button>
+          <button type="button" data-dir="right" aria-label="Slide right">&#9654;</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="pe-modal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="pe-modal-title">
+    <div class="modal-box">
+      <img src="../../assets/prism_exit/icon.png" alt="Prism Exit icon" width="64" height="64" style="margin:0 auto 8px;border-radius:16px;">
+      <h2 id="pe-modal-title">Level Cleared!</h2>
+      <p id="pe-modal-msg" style="margin:0;color:#3730a3;font-size:0.93rem;"></p>
+      <div class="cta-stack">
+        <button type="button" id="btn-next-level" class="cta-btn cta-prism">Next Level &rarr;</button>
+        <button type="button" id="btn-share-prism" class="cta-btn cta-soft" hidden>Copy Shareable Score</button>
+        <a id="cta-ios" class="cta-btn cta-dark" href="https://apps.apple.com/us/app/prism-exit-color-block-puzzle/id6820559251?ct=web_demo_prism_exi_playab_03b0&amp;mt=8" target="_blank" rel="noopener">Play All 110 Levels Free on iOS</a>
+        <a id="cta-android" class="cta-btn cta-dark" href="https://play.google.com/store/apps/details?id=com.megadostudio.prismexit&amp;referrer=utm_source%3Dweb_demo_prism%26utm_medium%3Dweb%26utm_campaign%3Dprism_exit_playable" target="_blank" rel="noopener">Play All 110 Levels Free on Android</a>
+        <button type="button" id="btn-close-modal" class="cta-btn cta-soft">Keep Playing</button>
+      </div>
+      <div id="pe-qr-box" class="qr-wrap">
+        <div id="pe-qr-svg"></div>
+        <small>Scan QR on mobile to unlock all 110 Prism Exit levels</small>
+      </div>
+    </div>
+  </div>
+
+<script id="prism-levels-data" type="application/json">[{"id": 1, "name": "Warm-Up Gate", "hint": "Slide Blue right to open Red's lane to the top Red gate!", "par": 4, "rows": 5, "cols": 5, "gates": [{"color": "red", "side": "top", "start": 0, "length": 2}, {"color": "blue", "side": "bottom", "start": 3, "length": 2}, {"color": "amber", "side": "right", "start": 2, "length": 2}], "blocks": [{"id": "red", "color": "red", "r": 3, "c": 0, "cells": [[0, 0], [0, 1], [1, 0], [1, 1]]}, {"id": "blue", "color": "blue", "r": 0, "c": 1, "cells": [[0, 0], [0, 1], [1, 0], [1, 1]]}, {"id": "amber", "color": "amber", "r": 2, "c": 2, "cells": [[0, 0], [0, 1], [1, 0]]}]}, {"id": 2, "name": "Prism Crossroad", "hint": "Lift Red up first so the Amber T-block can slip out the left gate!", "par": 8, "rows": 6, "cols": 5, "gates": [{"color": "red", "side": "top", "start": 3, "length": 2}, {"color": "amber", "side": "left", "start": 2, "length": 2}, {"color": "blue", "side": "bottom", "start": 3, "length": 2}, {"color": "emerald", "side": "bottom", "start": 0, "length": 2}], "blocks": [{"id": "red", "color": "red", "r": 2, "c": 0, "cells": [[0, 0], [0, 1], [1, 0]]}, {"id": "amber", "color": "amber", "r": 2, "c": 1, "cells": [[0, 1], [1, 0], [1, 1], [1, 2]]}, {"id": "blue", "color": "blue", "r": 2, "c": 3, "cells": [[0, 0], [0, 1], [1, 1]]}, {"id": "emerald", "color": "emerald", "r": 0, "c": 2, "cells": [[0, 0], [0, 1], [1, 1]]}]}, {"id": 3, "name": "Master Prism Jam", "hint": "Rotate space clockwise: lift Red, shift Amber left, tuck Violet down to unlock the chain!", "par": 16, "rows": 5, "cols": 5, "gates": [{"color": "red", "side": "right", "start": 1, "length": 2}, {"color": "blue", "side": "top", "start": 0, "length": 2}, {"color": "amber", "side": "left", "start": 3, "length": 2}, {"color": "emerald", "side": "bottom", "start": 2, "length": 2}, {"color": "violet", "side": "top", "start": 3, "length": 2}], "blocks": [{"id": "red", "color": "red", "r": 1, "c": 0, "cells": [[0, 0], [0, 1], [1, 0], [1, 1]]}, {"id": "blue", "color": "blue", "r": 3, "c": 0, "cells": [[0, 0], [1, 0], [1, 1]]}, {"id": "amber", "color": "amber", "r": 3, "c": 3, "cells": [[0, 0], [0, 1], [1, 0], [1, 1]]}, {"id": "emerald", "color": "emerald", "r": 0, "c": 2, "cells": [[0, 0], [0, 1], [1, 0]]}, {"id": "violet", "color": "violet", "r": 1, "c": 3, "cells": [[0, 0], [0, 1], [1, 1]]}]}]</script>
+<script>
+/* Megado Studio Pure-JS ISO/IEC 18004 Inline SVG QR Generator ($0, zero CDN) */
+window.MegadoQR = (function () {
+  "use strict";
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) {
+    EXP[i] = x;
+    LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+  function rsGenPoly(ecLen) {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsRemainder(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const rem = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      rem.copyWithin(0, 1);
+      rem[ecLen - 1] = 0;
+      if (factor) {
+        for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  const VERSIONS = [
+    null,
+    [1, 19, 7, 1, 19, 0, 0, []],
+    [2, 34, 10, 1, 34, 0, 0, [6, 18]],
+    [3, 55, 15, 1, 55, 0, 0, [6, 22]],
+    [4, 80, 20, 1, 80, 0, 0, [6, 26]],
+    [5, 108, 26, 1, 108, 0, 0, [6, 30]],
+    [6, 136, 18, 2, 68, 0, 0, [6, 34]],
+    [7, 156, 20, 2, 78, 0, 0, [6, 22, 38]],
+    [8, 194, 24, 2, 97, 0, 0, [6, 24, 42]],
+    [9, 232, 30, 2, 116, 0, 0, [6, 26, 46]],
+    [10, 274, 18, 2, 68, 2, 69, [6, 28, 50]],
+  ];
+
+  const FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+  const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+
+  function encode(rawText) {
+    let text = String(rawText || "");
+    let bytes = Array.from(new TextEncoder().encode(text));
+    if (bytes.length > 270) {
+      text = text.split("?")[0];
+      bytes = Array.from(new TextEncoder().encode(text)).slice(0, 270);
+    }
+    let spec = null;
+    for (let v = 1; v < VERSIONS.length; v++) {
+      const ccBits = v <= 9 ? 8 : 16;
+      const cap = VERSIONS[v][1] - Math.ceil((4 + ccBits) / 8);
+      if (bytes.length <= cap) {
+        spec = VERSIONS[v];
+        break;
+      }
+    }
+    if (!spec) spec = VERSIONS[10];
+    const [ver, totalData, ecPerBlock, g1Count, g1Data, g2Count, g2Data, align] = spec;
+    const size = 17 + ver * 4;
+
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const totalBits = totalData * 8;
+    for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    for (let i = 0; bits.length < totalBits; i++) pushBits(padBytes[i & 1], 8);
+
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      codewords.push(b);
+    }
+
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < g1Count; i++) {
+      const blk = codewords.slice(offset, offset + g1Data);
+      offset += g1Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlock)));
+    }
+    for (let i = 0; i < g2Count; i++) {
+      const blk = codewords.slice(offset, offset + g2Data);
+      offset += g2Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlock)));
+    }
+
+    const finalBytes = [];
+    const maxDataLen = Math.max(g1Data, g2Data);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let k = 0; k < dataBlocks.length; k++) {
+        if (i < dataBlocks[k].length) finalBytes.push(dataBlocks[k][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlock; i++) {
+      for (let k = 0; k < ecBlocks.length; k++) finalBytes.push(ecBlocks[k][i]);
+    }
+    const finalBits = [];
+    for (let i = 0; i < finalBytes.length; i++) {
+      for (let j = 7; j >= 0; j--) finalBits.push((finalBytes[i] >> j) & 1);
+    }
+
+    const mod = Array.from({ length: size }, () => new Int8Array(size));
+    const isFn = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFn = (r, c, dark) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mod[r][c] = dark ? 1 : 0;
+        isFn[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const on =
+            dr >= 0 &&
+            dr <= 6 &&
+            dc >= 0 &&
+            dc <= 6 &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFn(r, c, on);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setFn(6, i, (i & 1) === 0);
+      setFn(i, 6, (i & 1) === 0);
+    }
+
+    for (let a = 0; a < align.length; a++) {
+      for (let b = 0; b < align.length; b++) {
+        const r0 = align[a];
+        const c0 = align[b];
+        if (isFn[r0][c0]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFn(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < 9; i++) {
+      if (!isFn[8][i]) isFn[8][i] = 1;
+      if (!isFn[i][8]) isFn[i][8] = 1;
+    }
+    for (let i = size - 8; i < size; i++) {
+      isFn[8][i] = 1;
+      isFn[i][8] = 1;
+    }
+    setFn(size - 8, 8, true);
+
+    if (ver >= 7) {
+      const vi = VER_INFO[ver];
+      for (let i = 0; i < 18; i++) {
+        const bit = (vi >> i) & 1;
+        const r = Math.floor(i / 3);
+        const c = size - 11 + (i % 3);
+        setFn(r, c, bit);
+        setFn(c, r, bit);
+      }
+    }
+
+    let bitIdx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      const upward = (((size - 1 - right) >> 1) & 1) === 0;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (!isFn[r][c]) {
+            mod[r][c] = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+          }
+        }
+      }
+    }
+
+    const masks = [
+      (r, c) => (r + c) % 2 === 0,
+      (r, c) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+    ];
+
+    const applyMask = (mIdx) => {
+      const grid = mod.map((row, r) =>
+        row.map((v, c) => (!isFn[r][c] && masks[mIdx](r, c) ? v ^ 1 : v))
+      );
+      const fmt = FORMAT_L[mIdx];
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i <= 14; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      return grid;
+    };
+
+    const penalty = (g) => {
+      let score = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (g[r][c] === g[r][c - 1]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (g[r][c] === g[r - 1][c]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          if (g[r][c] === g[r][c + 1] && g[r][c] === g[r + 1][c] && g[r][c] === g[r + 1][c + 1]) {
+            score += 3;
+          }
+        }
+      }
+      return score;
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const g = applyMask(m);
+      const s = penalty(g);
+      if (s < bestScore) {
+        bestScore = s;
+        bestGrid = g;
+      }
+    }
+    return { size, grid: bestGrid, version: ver };
+  }
+
+  function toSVG(text, px) {
+    const sizePx = px || 168;
+    const res = encode(text);
+    const q = 4;
+    const dim = res.size + q * 2;
+    let d = "";
+    for (let r = 0; r < res.size; r++) {
+      for (let c = 0; c < res.size; c++) {
+        if (res.grid[r][c]) d += "M" + (c + q) + "," + (r + q) + "h1v1h-1z";
+      }
+    }
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
+      dim +
+      " " +
+      dim +
+      '" width="' +
+      sizePx +
+      '" height="' +
+      sizePx +
+      '" role="img" aria-label="Scan QR code on mobile">' +
+      '<rect width="' +
+      dim +
+      '" height="' +
+      dim +
+      '" fill="#ffffff" rx="2"/>' +
+      '<path d="' +
+      d +
+      '" fill="#1f1814"/></svg>'
+    );
+  }
+
+  return { encode: encode, toSVG: toSVG };
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const LEVELS = JSON.parse(document.getElementById("prism-levels-data").textContent);
+  const STORE = {"iosBase": "https://apps.apple.com/us/app/prism-exit-color-block-puzzle/id6820559251", "androidBase": "https://play.google.com/store/apps/details?id=com.megadostudio.prismexit", "iosHref": "https://apps.apple.com/us/app/prism-exit-color-block-puzzle/id6820559251?ct=web_demo_prism_exi_playab_03b0&mt=8", "androidHref": "https://play.google.com/store/apps/details?id=com.megadostudio.prismexit&referrer=utm_source%3Dweb_demo_prism%26utm_medium%3Dweb%26utm_campaign%3Dprism_exit_playable", "pageUrl": "https://buiphucminhtam.github.io/megado-games/play/prism-exit/", "pt": ""};
+
+  const PALETTE = {
+    red:     { fill: "#ef3324", hi: "#ff7266", lo: "#9f160c", glow: "rgba(239, 51, 36, 0.55)" },
+    blue:    { fill: "#0da3f5", hi: "#67d2ff", lo: "#0363a1", glow: "rgba(13, 163, 245, 0.55)" },
+    amber:   { fill: "#f5b70b", hi: "#ffe169", lo: "#b47302", glow: "rgba(245, 183, 11, 0.55)" },
+    emerald: { fill: "#22c55e", hi: "#86efac", lo: "#15803d", glow: "rgba(34, 197, 94, 0.55)" },
+    violet:  { fill: "#a855f7", hi: "#d8b4fe", lo: "#6b21a8", glow: "rgba(168, 85, 247, 0.55)" }
+  };
+
+  const canvas = document.getElementById("prism-canvas");
+  const ctx = canvas.getContext("2d");
+  const hudLevel = document.getElementById("hud-level");
+  const hudMoves = document.getElementById("hud-moves");
+  const hudPar = document.getElementById("hud-par");
+  const bannerTip = document.getElementById("banner-tip");
+  const btnUndo = document.getElementById("btn-undo");
+  const btnReset = document.getElementById("btn-reset");
+  const btnHint = document.getElementById("btn-hint");
+  const btnSound = document.getElementById("btn-sound");
+  const btnAllLevels = document.getElementById("btn-all-levels");
+  const levelTabs = Array.from(document.querySelectorAll(".lvl-tab"));
+
+  const modal = document.getElementById("pe-modal");
+  const modalTitle = document.getElementById("pe-modal-title");
+  const modalMsg = document.getElementById("pe-modal-msg");
+  const btnNextLevel = document.getElementById("btn-next-level");
+  const btnShare = document.getElementById("btn-share-prism");
+  const btnCloseModal = document.getElementById("btn-close-modal");
+
+  let audioCtx = null;
+  let soundOn = true;
+  function ensureAudio() {
+    if (!soundOn) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playSlidePop(freq) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq || 340, now);
+    osc.frequency.exponentialRampToValueAtTime((freq || 340) * 1.35, now + 0.055);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+    osc.connect(g);
+    g.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.07);
+  }
+
+  function playExitChime() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(f, now + i * 0.055);
+      g.gain.setValueAtTime(0.18, now + i * 0.055);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.22);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(now + i * 0.055);
+      osc.stop(now + i * 0.055 + 0.24);
+    });
+  }
+
+  function playWinFanfare() {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) {
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, now + i * 0.08);
+      g.gain.setValueAtTime(0.2, now + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.38);
+    });
+  }
+
+  let currentLevelIdx = 0;
+  let blocks = [];
+  let history = [];
+  let moves = 0;
+  let totalRunMoves = [null, null, null];
+  let selectedId = null;
+  let hintOverlay = null; // { id, side }
+  let exitAnims = [];
+  let drag = null;
+
+  const FRAME = 28;
+  let CELL = 64;
+
+  function cloneBlocks(list) {
+    return list.map(function (b) {
+      return { id: b.id, color: b.color, r: b.r, c: b.c, alive: b.alive, cells: b.cells };
+    });
+  }
+
+  function layoutCanvas() {
+    const lv = LEVELS[currentLevelIdx];
+    const maxDim = Math.max(lv.rows, lv.cols);
+    CELL = Math.floor((420 - FRAME * 2) / maxDim);
+    canvas.width = lv.cols * CELL + FRAME * 2;
+    canvas.height = lv.rows * CELL + FRAME * 2;
+  }
+
+  function loadLevel(idx) {
+    currentLevelIdx = idx;
+    const lv = LEVELS[idx];
+    blocks = lv.blocks.map(function (b) {
+      return { id: b.id, color: b.color, r: b.r, c: b.c, alive: true, cells: b.cells };
+    });
+    history = [];
+    moves = 0;
+    selectedId = blocks[0] ? blocks[0].id : null;
+    hintOverlay = null;
+    exitAnims = [];
+    layoutCanvas();
+    hudLevel.textContent = (idx + 1) + " / " + LEVELS.length;
+    hudMoves.textContent = "0";
+    hudPar.textContent = String(lv.par);
+    bannerTip.textContent = "Level " + lv.id + " (" + lv.name + "): " + lv.hint;
+    btnUndo.disabled = true;
+    levelTabs.forEach(function (t, i) {
+      t.classList.toggle("is-active", i === idx);
+      t.classList.toggle("is-cleared", totalRunMoves[i] !== null);
+    });
+    modal.hidden = true;
+  }
+
+  function occupiedByOthers(skipId, stateBlocks) {
+    const set = new Set();
+    for (let i = 0; i < stateBlocks.length; i++) {
+      const b = stateBlocks[i];
+      if (!b.alive || b.id === skipId) continue;
+      for (let j = 0; j < b.cells.length; j++) {
+        set.add((b.r + b.cells[j][0]) + "," + (b.c + b.cells[j][1]));
+      }
+    }
+    return set;
+  }
+
+  function canBlockExit(b, side, lv, otherSet) {
+    const abs = b.cells.map(function (rc) { return [b.r + rc[0], b.c + rc[1]]; });
+    const minR = Math.min.apply(null, abs.map(function (p) { return p[0]; }));
+    const maxR = Math.max.apply(null, abs.map(function (p) { return p[0]; }));
+    const minC = Math.min.apply(null, abs.map(function (p) { return p[1]; }));
+    const maxC = Math.max.apply(null, abs.map(function (p) { return p[1]; }));
+
+    if (side === "top" && minR !== 0) return false;
+    if (side === "bottom" && maxR !== lv.rows - 1) return false;
+    if (side === "left" && minC !== 0) return false;
+    if (side === "right" && maxC !== lv.cols - 1) return false;
+
+    let matched = false;
+    for (let i = 0; i < lv.gates.length; i++) {
+      const g = lv.gates[i];
+      if (g.color !== b.color || g.side !== side) continue;
+      const gEnd = g.start + g.length - 1;
+      if (side === "top" || side === "bottom") {
+        if (minC >= g.start && maxC <= gEnd) { matched = true; break; }
+      } else {
+        if (minR >= g.start && maxR <= gEnd) { matched = true; break; }
+      }
+    }
+    if (!matched) return false;
+
+    for (let i = 0; i < abs.length; i++) {
+      const r = abs[i][0], c = abs[i][1];
+      if (side === "top") {
+        for (let rr = 0; rr < r; rr++) if (otherSet.has(rr + "," + c)) return false;
+      } else if (side === "bottom") {
+        for (let rr = r + 1; rr < lv.rows; rr++) if (otherSet.has(rr + "," + c)) return false;
+      } else if (side === "left") {
+        for (let cc = 0; cc < c; cc++) if (otherSet.has(r + "," + cc)) return false;
+      } else if (side === "right") {
+        for (let cc = c + 1; cc < lv.cols; cc++) if (otherSet.has(r + "," + cc)) return false;
+      }
+    }
+    return true;
+  }
+
+  function canStep(b, dr, dc, lv, otherSet) {
+    for (let i = 0; i < b.cells.length; i++) {
+      const nr = b.r + dr + b.cells[i][0];
+      const nc = b.c + dc + b.cells[i][1];
+      if (nr < 0 || nr >= lv.rows || nc < 0 || nc >= lv.cols) return false;
+      if (otherSet.has(nr + "," + nc)) return false;
+    }
+    return true;
+  }
+
+  function stepBlockOne(blockId, side, recordHistory, dragCtx) {
+    const lv = LEVELS[currentLevelIdx];
+    const b = blocks.find(function (x) { return x.id === blockId && x.alive; });
+    if (!b) return "none";
+    const delta = { top: [-1, 0], bottom: [1, 0], left: [0, -1], right: [0, 1] }[side];
+    const other = occupiedByOthers(b.id, blocks);
+
+    function commitMove() {
+      if (recordHistory) {
+        history.push(cloneBlocks(blocks));
+        moves += 1;
+      } else if (dragCtx && !dragCtx.movedInDrag) {
+        history.push(dragCtx.snapshot);
+        moves += 1;
+        dragCtx.movedInDrag = true;
+      }
+    }
+
+    if (canBlockExit(b, side, lv, other)) {
+      commitMove();
+      exitAnims.push({
+        color: b.color,
+        cells: b.cells.map(function (rc) { return [b.r + rc[0], b.c + rc[1]]; }),
+        dr: delta[0],
+        dc: delta[1],
+        t: 0
+      });
+      b.alive = false;
+      hintOverlay = null;
+      const nextAlive = blocks.find(function (x) { return x.alive; });
+      selectedId = nextAlive ? nextAlive.id : null;
+      playExitChime();
+      syncHud();
+      checkVictory();
+      return "exit";
+    }
+
+    if (canStep(b, delta[0], delta[1], lv, other)) {
+      commitMove();
+      b.r += delta[0];
+      b.c += delta[1];
+      hintOverlay = null;
+      playSlidePop(360);
+      syncHud();
+      return "moved";
+    }
+    return "blocked";
+  }
+
+  function syncHud() {
+    hudMoves.textContent = String(moves);
+    btnUndo.disabled = history.length === 0;
+  }
+
+  function checkVictory() {
+    if (blocks.some(function (b) { return b.alive; })) return;
+    totalRunMoves[currentLevelIdx] = totalRunMoves[currentLevelIdx] === null ? moves : Math.min(totalRunMoves[currentLevelIdx], moves);
+    levelTabs[currentLevelIdx].classList.add("is-cleared");
+    playWinFanfare();
+
+    const isFinal = currentLevelIdx === LEVELS.length - 1;
+    setTimeout(function () {
+      if (isFinal) {
+        const total = totalRunMoves.reduce(function (acc, n) { return acc + (n || 0); }, 0);
+        modalTitle.textContent = "All 3 Levels Cleared!";
+        modalMsg.textContent =
+          "Brilliant solve! You beat Level 3 in " +
+          moves +
+          " moves (3-Level Total: " +
+          total +
+          " moves). Ready for all 110 levels in Prism Exit?";
+        btnNextLevel.textContent = "Replay Level 1";
+        btnNextLevel.dataset.action = "replay";
+        btnShare.hidden = false;
+        btnShare.textContent = "Copy Shareable Score";
+      } else {
+        modalTitle.textContent = "Level " + (currentLevelIdx + 1) + " Cleared in " + moves + " Moves!";
+        modalMsg.textContent = "Smooth sliding! Level " + (currentLevelIdx + 2) + " introduces tighter interlocking blocks.";
+        btnNextLevel.textContent = "Play Level " + (currentLevelIdx + 2) + " →";
+        btnNextLevel.dataset.action = "next";
+        btnShare.hidden = true;
+      }
+      modal.hidden = false;
+    }, 380);
+  }
+
+  // Live in-browser BFS Hint solver from current board state
+  function computeBestHint() {
+    const lv = LEVELS[currentLevelIdx];
+    const active = blocks.filter(function (b) { return b.alive; });
+    if (active.length === 0) return null;
+    const init = active.map(function (b) { return [b.r, b.c]; });
+    const keyOf = function (st) { return st.map(function (p) { return p ? p[0] + "," + p[1] : "X"; }).join("|"); };
+    const dirs = [["top", -1, 0], ["bottom", 1, 0], ["left", 0, -1], ["right", 0, 1]];
+    const queue = [[init, null]];
+    const seen = new Set([keyOf(init)]);
+    let qi = 0;
+
+    while (qi < queue.length && seen.size < 35000) {
+      const item = queue[qi++];
+      const st = item[0];
+      const firstMove = item[1];
+      if (st.every(function (p) { return p === null; })) return firstMove;
+
+      for (let idx = 0; idx < active.length; idx++) {
+        const pos = st[idx];
+        if (!pos) continue;
+        const bMeta = active[idx];
+        const other = new Set();
+        for (let j = 0; j < active.length; j++) {
+          if (j === idx || !st[j]) continue;
+          const p2 = st[j];
+          const cells2 = active[j].cells;
+          for (let k = 0; k < cells2.length; k++) other.add((p2[0] + cells2[k][0]) + "," + (p2[1] + cells2[k][1]));
+        }
+
+        for (let d = 0; d < dirs.length; d++) {
+          const side = dirs[d][0], dr = dirs[d][1], dc = dirs[d][2];
+          let cr = pos[0], cc = pos[1];
+          while (true) {
+            if (canBlockExit({ r: cr, c: cc, color: bMeta.color, cells: bMeta.cells }, side, lv, other)) {
+              const nxt = st.slice();
+              nxt[idx] = null;
+              const k = keyOf(nxt);
+              if (!seen.has(k)) {
+                seen.add(k);
+                queue.push([nxt, firstMove || { id: bMeta.id, side: side }]);
+              }
+              break;
+            }
+            let ok = true;
+            for (let cIdx = 0; cIdx < bMeta.cells.length; cIdx++) {
+              const nr = cr + dr + bMeta.cells[cIdx][0];
+              const nc = cc + dc + bMeta.cells[cIdx][1];
+              if (nr < 0 || nr >= lv.rows || nc < 0 || nc >= lv.cols || other.has(nr + "," + nc)) {
+                ok = false; break;
+              }
+            }
+            if (!ok) break;
+            cr += dr; cc += dc;
+            const nxt = st.slice();
+            nxt[idx] = [cr, cc];
+            const k = keyOf(nxt);
+            if (!seen.has(k)) {
+              seen.add(k);
+              queue.push([nxt, firstMove || { id: bMeta.id, side: side }]);
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawPolyomino(cellsAbs, colorKey, isSelected, offsetX, offsetY, alpha) {
+    const pal = PALETTE[colorKey] || PALETTE.red;
+    const cellSet = new Set(cellsAbs.map(function (rc) { return rc[0] + "," + rc[1]; }));
+    ctx.save();
+    ctx.globalAlpha = alpha !== undefined ? alpha : 1;
+    if (isSelected) {
+      ctx.shadowColor = pal.glow;
+      ctx.shadowBlur = 16;
+    }
+
+    // Base fill connecting adjacent cells cleanly
+    cellsAbs.forEach(function (rc) {
+      const r = rc[0], c = rc[1];
+      const x = FRAME + c * CELL + (offsetX || 0);
+      const y = FRAME + r * CELL + (offsetY || 0);
+      const m = 3;
+      const ml = cellSet.has(r + "," + (c - 1)) ? 0 : m;
+      const mr = cellSet.has(r + "," + (c + 1)) ? 0 : m;
+      const mt = cellSet.has((r - 1) + "," + c) ? 0 : m;
+      const mb = cellSet.has((r + 1) + "," + c) ? 0 : m;
+
+      ctx.fillStyle = pal.fill;
+      roundRect(x + ml, y + mt, CELL - ml - mr, CELL - mt - mb, 9);
+      ctx.fill();
+
+      // Inner toy-block stud detail matching Prism Exit art
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = pal.lo;
+      roundRect(x + CELL * 0.25, y + CELL * 0.27, CELL * 0.5, CELL * 0.5, 6);
+      ctx.fill();
+      ctx.fillStyle = pal.hi;
+      ctx.globalAlpha = (alpha !== undefined ? alpha : 1) * 0.28;
+      roundRect(x + CELL * 0.28, y + CELL * 0.24, CELL * 0.44, CELL * 0.2, 4);
+      ctx.fill();
+      ctx.globalAlpha = alpha !== undefined ? alpha : 1;
+
+      if (isSelected) {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        roundRect(x + ml + 1, y + mt + 1, CELL - ml - mr - 2, CELL - mt - mb - 2, 8);
+        ctx.stroke();
+      }
+    });
+    ctx.restore();
+  }
+
+  function render() {
+    const lv = LEVELS[currentLevelIdx];
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Outer neon-indigo frame
+    ctx.fillStyle = "#3f3891";
+    roundRect(0, 0, W, H, 18);
+    ctx.fill();
+
+    // Recessed dark grid background
+    ctx.fillStyle = "#171742";
+    roundRect(FRAME - 3, FRAME - 3, lv.cols * CELL + 6, lv.rows * CELL + 6, 10);
+    ctx.fill();
+
+    // Grid tiles
+    for (let r = 0; r < lv.rows; r++) {
+      for (let c = 0; c < lv.cols; c++) {
+        ctx.fillStyle = "#1f2054";
+        roundRect(FRAME + c * CELL + 2, FRAME + r * CELL + 2, CELL - 4, CELL - 4, 6);
+        ctx.fill();
+      }
+    }
+
+    // Colored glowing exit gates along borders
+    lv.gates.forEach(function (g) {
+      const pal = PALETTE[g.color] || PALETTE.red;
+      ctx.save();
+      ctx.fillStyle = pal.fill;
+      ctx.shadowColor = pal.glow;
+      ctx.shadowBlur = 10;
+      let gx, gy, gw, gh, ax, ay;
+      if (g.side === "top") {
+        gx = FRAME + g.start * CELL + 3; gy = 5; gw = g.length * CELL - 6; gh = 16;
+        ax = gx + gw / 2; ay = gy + gh / 2;
+      } else if (g.side === "bottom") {
+        gx = FRAME + g.start * CELL + 3; gy = H - 21; gw = g.length * CELL - 6; gh = 16;
+        ax = gx + gw / 2; ay = gy + gh / 2;
+      } else if (g.side === "left") {
+        gx = 5; gy = FRAME + g.start * CELL + 3; gw = 16; gh = g.length * CELL - 6;
+        ax = gx + gw / 2; ay = gy + gh / 2;
+      } else {
+        gx = W - 21; gy = FRAME + g.start * CELL + 3; gw = 16; gh = g.length * CELL - 6;
+        ax = gx + gw / 2; ay = gy + gh / 2;
+      }
+      roundRect(gx, gy, gw, gh, 6);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // Outward chevron triangle
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      if (g.side === "top") {
+        ctx.moveTo(ax, ay - 4); ctx.lineTo(ax - 5, ay + 4); ctx.lineTo(ax + 5, ay + 4);
+      } else if (g.side === "bottom") {
+        ctx.moveTo(ax, ay + 4); ctx.lineTo(ax - 5, ay - 4); ctx.lineTo(ax + 5, ay - 4);
+      } else if (g.side === "left") {
+        ctx.moveTo(ax - 4, ay); ctx.lineTo(ax + 4, ay - 5); ctx.lineTo(ax + 4, ay + 5);
+      } else {
+        ctx.moveTo(ax + 4, ay); ctx.lineTo(ax - 4, ay - 5); ctx.lineTo(ax - 4, ay + 5);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Alive blocks
+    blocks.forEach(function (b) {
+      if (!b.alive) return;
+      const abs = b.cells.map(function (rc) { return [b.r + rc[0], b.c + rc[1]]; });
+      drawPolyomino(abs, b.color, b.id === selectedId, 0, 0, 1);
+    });
+
+    // Hint glowing direction arrow
+    if (hintOverlay) {
+      const hb = blocks.find(function (b) { return b.id === hintOverlay.id && b.alive; });
+      if (hb) {
+        const avgR = hb.cells.reduce(function (s, p) { return s + hb.r + p[0]; }, 0) / hb.cells.length;
+        const avgC = hb.cells.reduce(function (s, p) { return s + hb.c + p[1]; }, 0) / hb.cells.length;
+        const cx = FRAME + (avgC + 0.5) * CELL;
+        const cy = FRAME + (avgR + 0.5) * CELL;
+        const pulse = 0.65 + 0.35 * Math.sin(Date.now() / 160);
+        ctx.save();
+        ctx.globalAlpha = pulse;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 28px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const arrow = { top: "↑", bottom: "↓", left: "←", right: "→" }[hintOverlay.side];
+        ctx.fillText(arrow, cx, cy);
+        ctx.restore();
+      }
+    }
+
+    // Exit glide animations
+    for (let i = exitAnims.length - 1; i >= 0; i--) {
+      const a = exitAnims[i];
+      a.t += 0.09;
+      drawPolyomino(a.cells, a.color, false, a.dc * CELL * 1.4 * a.t, a.dr * CELL * 1.4 * a.t, Math.max(0, 1 - a.t));
+      if (a.t >= 1) exitAnims.splice(i, 1);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  function hitTestBlock(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
+    const c = Math.floor((x - FRAME) / CELL);
+    const r = Math.floor((y - FRAME) / CELL);
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (!b.alive) continue;
+      for (let j = 0; j < b.cells.length; j++) {
+        if (b.r + b.cells[j][0] === r && b.c + b.cells[j][1] === c) return b;
+      }
+    }
+    return null;
+  }
+
+  canvas.addEventListener("pointerdown", function (ev) {
+    const hit = hitTestBlock(ev.clientX, ev.clientY);
+    if (!hit) return;
+    ev.preventDefault();
+    ensureAudio();
+    selectedId = hit.id;
+    canvas.setPointerCapture(ev.pointerId);
+    drag = {
+      id: hit.id,
+      pointerId: ev.pointerId,
+      lastX: ev.clientX,
+      lastY: ev.clientY,
+      movedInDrag: false,
+      snapshot: cloneBlocks(blocks)
+    };
+  });
+
+  canvas.addEventListener("pointermove", function (ev) {
+    if (!drag || ev.pointerId !== drag.pointerId) return;
+    const rect = canvas.getBoundingClientRect();
+    const stepPx = (CELL * rect.width) / canvas.width * 0.58;
+    const dx = ev.clientX - drag.lastX;
+    const dy = ev.clientY - drag.lastY;
+    if (Math.abs(dx) < stepPx && Math.abs(dy) < stepPx) return;
+
+    const side = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "bottom" : "top");
+    const res = stepBlockOne(drag.id, side, false, drag);
+    if (res === "moved" || res === "exit") {
+      drag.lastX = ev.clientX;
+      drag.lastY = ev.clientY;
+      if (res === "exit") drag = null;
+    }
+  });
+
+  canvas.addEventListener("pointerup", function () { drag = null; });
+  canvas.addEventListener("pointercancel", function () { drag = null; });
+
+  // D-pad + Keyboard Arrow / WASD controls
+  document.querySelectorAll(".dpad button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!selectedId) return;
+      ensureAudio();
+      stepBlockOne(selectedId, btn.getAttribute("data-dir"), true);
+    });
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (!modal.hidden || !selectedId) return;
+    const map = {
+      ArrowUp: "top", w: "top", W: "top",
+      ArrowDown: "bottom", s: "bottom", S: "bottom",
+      ArrowLeft: "left", a: "left", A: "left",
+      ArrowRight: "right", d: "right", D: "right"
+    };
+    if (map[ev.key]) {
+      ev.preventDefault();
+      ensureAudio();
+      stepBlockOne(selectedId, map[ev.key], true);
+    }
+  });
+
+  btnUndo.addEventListener("click", function () {
+    if (history.length === 0) return;
+    blocks = history.pop();
+    moves = Math.max(0, moves - 1);
+    hintOverlay = null;
+    playSlidePop(240);
+    syncHud();
+  });
+
+  btnReset.addEventListener("click", function () {
+    playSlidePop(220);
+    loadLevel(currentLevelIdx);
+  });
+
+  btnHint.addEventListener("click", function () {
+    ensureAudio();
+    const best = computeBestHint();
+    if (best) {
+      selectedId = best.id;
+      hintOverlay = best;
+      bannerTip.textContent = "Hint: Slide the " + best.id.toUpperCase() + " block " + best.side.toUpperCase() + "!";
+      playSlidePop(540);
+    }
+  });
+
+  btnSound.addEventListener("click", function () {
+    soundOn = !soundOn;
+    btnSound.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+    btnSound.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  });
+
+  levelTabs.forEach(function (tab, idx) {
+    tab.addEventListener("click", function () { loadLevel(idx); });
+  });
+
+  btnNextLevel.addEventListener("click", function () {
+    if (btnNextLevel.dataset.action === "stay") {
+      modal.hidden = true;
+    } else if (btnNextLevel.dataset.action === "next" && currentLevelIdx + 1 < LEVELS.length) {
+      loadLevel(currentLevelIdx + 1);
+    } else {
+      loadLevel(0);
+    }
+  });
+
+  btnCloseModal.addEventListener("click", function () { modal.hidden = true; });
+  btnAllLevels.addEventListener("click", function () {
+    modalTitle.textContent = "Unlock All 110 Prism Exit Levels!";
+    modalMsg.textContent = "Love color block jams? Download Prism Exit free on iOS & Android for 110 handcrafted timed puzzles.";
+    btnNextLevel.textContent = "Back to Level " + (currentLevelIdx + 1);
+    btnNextLevel.dataset.action = "stay";
+    btnShare.hidden = true;
+    modal.hidden = false;
+  });
+
+  btnShare.addEventListener("click", function () {
+    const total = totalRunMoves.reduce(function (a, b) { return a + (b || 0); }, 0);
+    const text =
+      "I cleared all 3 Prism Exit Color Block Jam levels in " +
+      total +
+      " moves! Can you beat my score? " +
+      STORE.pageUrl;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btnShare.textContent = "Score Copied! Paste anywhere";
+      }).catch(function () {
+        btnShare.textContent = text;
+      });
+    } else {
+      btnShare.textContent = "Cleared 3 Levels in " + total + " moves!";
+    }
+  });
+
+  // Desktop QR code
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+  const qrBox = document.getElementById("pe-qr-box");
+  const qrSvg = document.getElementById("pe-qr-svg");
+  if (isMobile && qrBox) {
+    qrBox.style.display = "none";
+  } else if (qrSvg && window.MegadoQR) {
+    qrSvg.innerHTML = window.MegadoQR.toSVG(STORE.pageUrl + "?utm_source=prism_demo_qr", 148);
+  }
+
+  // Patch incoming UTM params onto modal CTAs
+  (function patchCtas() {
+    const sp = new URLSearchParams(window.location.search || "");
+    const src = (sp.get("utm_source") || sp.get("src") || "web_demo_prism").replace(/[^a-z0-9_-]/gi, "_").toLowerCase();
+    const ctaIos = document.getElementById("cta-ios");
+    const ctaAnd = document.getElementById("cta-android");
+    if (ctaIos && STORE.iosBase) {
+      const u = new URL(STORE.iosBase);
+      u.searchParams.delete("l");
+      if (STORE.pt) u.searchParams.set("pt", STORE.pt);
+      u.searchParams.set("ct", (src + "_prism_exit").slice(0, 30));
+      u.searchParams.set("mt", "8");
+      ctaIos.setAttribute("href", u.toString());
+    }
+    if (ctaAnd && STORE.androidBase) {
+      const u = new URL(STORE.androidBase);
+      u.searchParams.set("referrer", "utm_source=" + src + "&utm_medium=playable&utm_campaign=prism_exit_demo");
+      ctaAnd.setAttribute("href", u.toString());
+    }
+  })();
+
+  loadLevel(0);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
